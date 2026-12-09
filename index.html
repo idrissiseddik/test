@@ -1,1703 +1,1809 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>MarketPlace - Annonces</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GARAGE LHAJ SIMOHAMED | Achat & Vente Voitures d'Occasion</title>
 
-    <!-- Bootstrap 5 + Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <!-- SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
-    </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" 
 
-    <style>
-        /* ===== RESET & GLOBAL ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f4f6f9;
-            padding-top: 70px;
-            padding-bottom: 80px;
-            min-height: 100vh;
-        }
+rel="stylesheet">
 
-        /* Forcer la modale SweetAlert2 à être au premier plan */
-        .swal2-container {
-            z-index: 99999 !important;
-        }
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- SweetAlert2 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
-        /* ===== LANDING PAGE ===== */
-        #landingPage {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 9999;
-            background: linear-gradient(145deg, #1a2a6c, #b21f1f, #fdbb2d);
-            background-size: 300% 300%;
-            animation: gradientMove 8s ease infinite;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            color: #fff;
-            text-align: center;
-            padding: 1rem 2rem 1rem;
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        #landingPage.hide {
-            opacity: 0;
-            transform: scale(1.05);
-            pointer-events: none;
-        }
-        @keyframes gradientMove {
-            0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-            100% {
-                background-position: 0% 50%;
-            }
-        }
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1ebe57;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
 
-        /* Header landing */
-        .landing-header {
-            width: 100%;
-            padding: 0.5rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 1.1rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
-        .landing-header i {
-            margin-right: 8px;
-            color: #fdbb2d;
-        }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        /* Center content */
-        .landing-center {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 0.5rem 0;
-        }
-        .landing-center .logo-icon {
-            font-size: 4.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%,
-            100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.08);
-            }
-        }
-        .landing-center h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-        .landing-center p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            max-width: 400px;
-            margin: 0.5rem auto 2rem;
-            line-height: 1.6;
-        }
-        .landing-center .btn-enter {
-            background: #fff;
-            color: #1a2a6c;
-            border: none;
-            padding: 0.9rem 3.5rem;
-            border-radius: 50px;
-            font-size: 1.3rem;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-        }
-        .landing-center .btn-enter:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-            background: #f8f9fa;
-        }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      padding-bottom: 64px;
+      overflow-x: hidden;
+    }
 
-        /* Footer landing */
-        .landing-footer {
-            width: 100%;
-            padding: 0.8rem 0 0.4rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 0.9rem;
-            opacity: 0.9;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-        }
-        .landing-footer .contact-link {
-            color: #fff;
-            font-weight: 700;
-            text-decoration: underline;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: none;
-            border: none;
-            font-size: inherit;
-            padding: 0;
-        }
-        .landing-footer .contact-link:hover {
-            color: #fdbb2d;
-            text-decoration: none;
-        }
-        .landing-footer i {
-            margin: 0 4px;
-            color: #fdbb2d;
-        }
+    h1, h2, h3, h4, .brand-font { font-family: 'Outfit', sans-serif; }
 
-        /* ===== HEADER APP ===== */
-        .app-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1030;
-            background: linear-gradient(135deg, #1a2a6c, #2d4373);
-            padding: 0.7rem 1rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 65px;
-        }
-        .app-header .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.3rem;
-        }
-        .app-header .brand i {
-            font-size: 1.6rem;
-            color: #fdbb2d;
-        }
-        .app-header .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .app-header .header-actions .btn-icon {
-            background: rgba(255, 255, 255, 0.12);
-            border: none;
-            color: #fff;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            transition: all 0.2s;
-            cursor: pointer;
-            position: relative;
-        }
-        .app-header .header-actions .btn-icon:hover {
-            background: rgba(255, 255, 255, 0.25);
-            transform: scale(1.05);
-        }
-        .app-header .header-actions .btn-icon .badge-dot {
-            position: absolute;
-            top: 4px;
-            right: 4px;
-            width: 10px;
-            height: 10px;
-            background: #fdbb2d;
-            border-radius: 50%;
-            border: 2px solid #1a2a6c;
-        }
+    .text-justify-block {
+      text-align: justify;
+      text-justify: inter-word;
+    }
 
-        /* ===== FOOTER APP ===== */
-        .app-footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1030;
-            background: #fff;
-            border-top: 1px solid rgba(0, 0, 0, 0.06);
-            padding: 0.4rem 0.5rem 0.3rem;
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            height: auto;
-            min-height: 75px;
-        }
-        .app-footer .footer-row {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            width: 100%;
-        }
-        .app-footer .footer-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: #8a8fa8;
-            font-size: 0.7rem;
-            text-decoration: none;
-            transition: all 0.2s;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            padding: 0.2rem 0.8rem;
-            border-radius: 12px;
-            position: relative;
-        }
-        .app-footer .footer-item i {
-            font-size: 1.5rem;
-            margin-bottom: 2px;
-            transition: all 0.2s;
-        }
-        .app-footer .footer-item span {
-            font-weight: 500;
-        }
-        .app-footer .footer-item.active {
-            color: #1a2a6c;
-        }
-        .app-footer .footer-item.active i {
-            transform: translateY(-2px);
-        }
-        .app-footer .footer-item .fab-add {
-            background: linear-gradient(135deg, #1a2a6c, #2d4373);
-            color: #fff;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            margin-top: -26px;
-            box-shadow: 0 6px 25px rgba(26, 42, 108, 0.35);
-            transition: all 0.3s;
-        }
-        .app-footer .footer-item .fab-add:hover {
-            transform: scale(1.08) rotate(90deg);
-            box-shadow: 0 8px 35px rgba(26, 42, 108, 0.45);
-        }
-        .app-footer .footer-credit {
-            font-size: 0.6rem;
-            color: #a0a5b8;
-            letter-spacing: 0.3px;
-            margin-top: 2px;
-            width: 100%;
-            text-align: center;
-            border-top: 1px solid rgba(0, 0, 0, 0.04);
-            padding-top: 4px;
-        }
-        .app-footer .footer-credit i {
-            margin: 0 4px;
-            color: #b21f1f;
-        }
+    /* Navbar */
+    .app-navbar {
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
 
-        /* ===== FILTERS ===== */
-        .filters-bar {
-            background: #fff;
-            padding: 0.8rem 1rem;
-            border-radius: 16px;
-            margin: 0 0 1.2rem 0;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }
-        .filters-bar .filter-group {
-            flex: 1 1 150px;
-            min-width: 120px;
-        }
-        .filters-bar .filter-group select {
-            width: 100%;
-            padding: 0.5rem 0.8rem;
-            border: 1px solid #e2e6ee;
-            border-radius: 10px;
-            background: #f8f9fc;
-            font-size: 0.9rem;
-            color: #1a2a6c;
-            font-weight: 500;
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%231a2a6c' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            cursor: pointer;
-        }
-        .filters-bar .filter-group select:focus {
-            outline: none;
-            border-color: #1a2a6c;
-            box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.15);
-        }
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1.02rem; line-height: 1.15; }
+    .brand-subtitle { font-size: 0.68rem; color: #94a3b8; display: block; font-weight: 500; }
 
-        /* ===== ADS GRID ===== */
-        .ads-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            padding-bottom: 0.5rem;
-        }
-        @media (min-width: 576px) {
-            .ads-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (min-width: 992px) {
-            .ads-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+    .btn-admin-lock {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 50px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-admin-lock:hover, .btn-admin-lock.active-admin {
+      background: var(--accent);
+      color: #0f172a;
+    }
 
-        .ad-card {
-            background: #fff;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-            transition: all 0.3s ease;
-            border: 1px solid rgba(0, 0, 0, 0.03);
-            display: flex;
-            flex-direction: column;
-        }
-        .ad-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
-        }
-        .ad-card .ad-image-wrapper {
-            position: relative;
-            height: 180px;
-            background: #eef1f7;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .ad-card .ad-image-wrapper .carousel,
-        .ad-card .ad-image-wrapper .carousel-inner,
-        .ad-card .ad-image-wrapper .carousel-item {
-            height: 100%;
-            width: 100%;
-        }
-        .ad-card .ad-image-wrapper .carousel-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .ad-card .ad-image-wrapper .carousel-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .ad-card .ad-image-wrapper .single-image {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .ad-card .ad-image-wrapper .carousel-control-prev,
-        .ad-card .ad-image-wrapper .carousel-control-next {
-            width: 8%;
-            opacity: 0.5;
-        }
-        .ad-card .ad-image-wrapper .carousel-control-prev:hover,
-        .ad-card .ad-image-wrapper .carousel-control-next:hover {
-            opacity: 0.9;
-        }
-        .ad-card .ad-image-wrapper .carousel-indicators {
-            bottom: 4px;
-        }
-        .ad-card .ad-image-wrapper .carousel-indicators button {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #fff;
-            border: none;
-            margin: 0 3px;
-            opacity: 0.5;
-        }
-        .ad-card .ad-image-wrapper .carousel-indicators button.active {
-            opacity: 1;
-            background: #fdbb2d;
-        }
-        .ad-card .ad-image-wrapper .placeholder-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            font-size: 4rem;
-            color: #bcc3d0;
-        }
-        .ad-card .ad-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(26, 42, 108, 0.85);
-            color: #fff;
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            backdrop-filter: blur(4px);
-            z-index: 5;
-        }
-        .ad-card .ad-body {
-            padding: 1rem 1rem 0.8rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .ad-card .ad-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #1a2a6c;
-            margin-bottom: 0.3rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 1;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .ad-card .ad-message {
-            font-size: 0.9rem;
-            color: #5a607a;
-            margin-bottom: 0.5rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            flex: 1;
-        }
-        .ad-card .ad-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 0.3rem;
-        }
-        .ad-card .ad-price {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #b21f1f;
-        }
-        .ad-card .ad-price span {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: #8a8fa8;
-        }
-        .ad-card .ad-city {
-            font-size: 0.75rem;
-            background: #f1f3f8;
-            padding: 0.2rem 0.7rem;
-            border-radius: 20px;
-            color: #5a607a;
-            font-weight: 500;
-        }
-        .ad-card .ad-actions {
-            display: flex;
-            gap: 6px;
-            margin-top: 0.7rem;
-            border-top: 1px solid #f0f2f7;
-            padding-top: 0.7rem;
-            flex-wrap: wrap;
-        }
-        .ad-card .ad-actions .btn-contact {
-            flex: 1;
-            border: none;
-            border-radius: 10px;
-            padding: 0.5rem 0;
-            font-size: 0.8rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.2s;
-            cursor: pointer;
-            text-decoration: none;
-            color: #fff;
-            min-width: 60px;
-        }
-        .ad-card .ad-actions .btn-call {
-            background: #25a56a;
-        }
-        .ad-card .ad-actions .btn-call:hover {
-            background: #1e8e5a;
-            transform: scale(1.02);
-        }
-        .ad-card .ad-actions .btn-whatsapp {
-            background: #25d366;
-        }
-        .ad-card .ad-actions .btn-whatsapp:hover {
-            background: #1da85a;
-            transform: scale(1.02);
-        }
-        .ad-card .ad-actions .btn-contact i {
-            font-size: 1rem;
-        }
+    .nav-cta-btn {
+      background: var(--whatsapp); color: #fff; border: none; border-radius: 50px;
+      padding: 7px 13px; font-size: 0.82rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
 
-        /* ===== EMPTY STATE ===== */
-        .empty-state {
-            text-align: center;
-            padding: 3rem 1.5rem;
-            color: #8a8fa8;
-        }
-        .empty-state i {
-            font-size: 4rem;
-            color: #dce1ea;
-            margin-bottom: 1rem;
-        }
-        .empty-state h5 {
-            color: #1a2a6c;
-            font-weight: 700;
-        }
+    /* Hero */
+    .hero-section {
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 65%, #334155 100%);
+      color: #fff; padding: 26px 0 34px;
+      border-bottom-left-radius: 28px; border-bottom-right-radius: 28px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24; padding: 5px 12px; border-radius: 50px; font-size: 0.74rem; font-weight: 600; margin-bottom: 10px;
+    }
+    .hero-title { font-size: 1.7rem; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    .hero-title span { color: var(--accent); }
+    .hero-desc {
+      color: #cbd5e1; font-size: 0.88rem; margin-bottom: 18px;
+      text-align: justify; text-justify: inter-word;
+    }
 
-        /* ===== ADMIN PANEL ===== */
-        #adminPanel {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 9998;
-            background: rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(8px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-        #adminPanel.show {
-            display: flex;
-        }
-        #adminPanel .admin-box {
-            background: #fff;
-            border-radius: 28px;
-            max-width: 700px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 1.8rem 1.5rem;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-            animation: slideUp 0.4s ease;
-        }
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px) scale(0.96);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-        #adminPanel .admin-box .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid #f0f2f7;
-            padding-bottom: 0.8rem;
-        }
-        #adminPanel .admin-box .admin-header h4 {
-            color: #1a2a6c;
-            font-weight: 800;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        #adminPanel .admin-box .admin-header h4 i {
-            color: #fdbb2d;
-        }
-        #adminPanel .admin-box .admin-header .btn-close-admin {
-            background: none;
-            border: none;
-            font-size: 1.8rem;
-            color: #8a8fa8;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        #adminPanel .admin-box .admin-header .btn-close-admin:hover {
-            color: #b21f1f;
-            transform: rotate(90deg);
-        }
+    .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-hero-buy {
+      background: var(--accent); color: #0f172a; font-weight: 700; border: none;
+      border-radius: var(--radius-md); padding: 12px; font-size: 0.88rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-hero-sell {
+      background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25); border-radius: var(--radius-md);
+      padding: 12px; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
 
-        .admin-ad-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0.8rem 0.6rem;
-            border-bottom: 1px solid #f0f2f7;
-            transition: background 0.15s;
-            border-radius: 12px;
-        }
-        .admin-ad-item:hover {
-            background: #f8f9fc;
-        }
-        .admin-ad-item .admin-ad-info {
-            flex: 1;
-            min-width: 0;
-        }
-        .admin-ad-item .admin-ad-info .a-title {
-            font-weight: 600;
-            color: #1a2a6c;
-            font-size: 0.95rem;
-        }
-        .admin-ad-item .admin-ad-info .a-sub {
-            font-size: 0.8rem;
-            color: #8a8fa8;
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .admin-ad-item .admin-ad-actions {
-            display: flex;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-        .admin-ad-item .admin-ad-actions .btn-sm-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-        .admin-ad-item .admin-ad-actions .btn-edit-ad {
-            background: #eef3ff;
-            color: #1a2a6c;
-        }
-        .admin-ad-item .admin-ad-actions .btn-edit-ad:hover {
-            background: #dce6ff;
-        }
-        .admin-ad-item .admin-ad-actions .btn-del-ad {
-            background: #ffebee;
-            color: #b21f1f;
-        }
-        .admin-ad-item .admin-ad-actions .btn-del-ad:hover {
-            background: #ffd6da;
-        }
+    /* Mode Switcher */
+    .mode-switcher-wrapper { margin-top: -18px; position: relative; z-index: 10; }
+    .mode-switcher {
+      background: #fff; border-radius: 16px; padding: 6px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      box-shadow: var(--shadow-md); border: 1px solid var(--border-color);
+    }
+    .mode-tab {
+      border: none; background: transparent; padding: 11px 10px; border-radius: 12px;
+      font-weight: 700; font-size: 0.86rem; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center; gap: 7px; transition: all 0.25s;
+    }
+    .mode-tab.active { background: var(--primary); color: #fff; }
 
-        /* ===== UTILITIES ===== */
-        .text-primary-dark {
-            color: #1a2a6c;
-        }
-        .bg-soft-primary {
-            background: #f0f4ff;
-        }
-        .rounded-16 {
-            border-radius: 16px;
-        }
-        .shadow-soft {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-        }
+    /* Search & Filters */
+    .search-box { position: relative; margin-top: 16px; }
+    .search-box input {
+      width: 100%; padding: 12px 16px 12px 42px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-color); background: #fff; font-size: 0.9rem; box-shadow: var(--shadow-sm);
+    }
+    .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
-        /* Scrollbar style */
-        #adminPanel .admin-box::-webkit-scrollbar {
-            width: 4px;
-        }
-        #adminPanel .admin-box::-webkit-scrollbar-track {
-            background: #f0f2f7;
-            border-radius: 10px;
-        }
-        #adminPanel .admin-box::-webkit-scrollbar-thumb {
-            background: #c5c9d6;
-            border-radius: 10px;
-        }
+    .brand-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 6px; scrollbar-width: none; }
+    .brand-scroll::-webkit-scrollbar { display: none; }
+    .brand-pill {
+      white-space: nowrap; padding: 7px 14px; border-radius: 50px;
+      border: 1px solid var(--border-color); background: #fff; color: var(--text-main);
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .brand-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        /* Toast custom */
-        .swal2-popup {
-            border-radius: 20px !important;
-        }
+    .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .filter-select { border-radius: 10px; border: 1px solid var(--border-color); font-size: 0.82rem; font-weight: 600; padding: 8px 10px; 
 
-        /* Ajustement carousel */
-        .ad-card .carousel,
-        .ad-card .carousel-inner,
-        .ad-card .carousel-item {
-            height: 100%;
-        }
-        .ad-card .carousel-control-prev-icon,
-        .ad-card .carousel-control-next-icon {
-            background-size: 60% 60%;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-        }
-        .ad-card .carousel-indicators {
-            margin-bottom: 0;
-        }
-        .ad-card .carousel-indicators [data-bs-target] {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            border: none;
-            margin: 0 4px;
-            background: rgba(255, 255, 255, 0.6);
-        }
-        .ad-card .carousel-indicators .active {
-            background: #fdbb2d;
-        }
-    </style>
+background-color: #fff; }
+
+    @media (max-width: 576px) {
+      .filter-row { grid-template-columns: 1fr; }
+    }
+
+    .btn-shuffle {
+      background: #fff; border: 1px solid var(--border-color); color: var(--primary);
+      border-radius: 50px; padding: 4px 12px; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px; box-shadow: var(--shadow-sm);
+    }
+    .btn-shuffle:hover { background: var(--primary); color: #fff; }
+
+    /* Car Cards & Multi-Photo Carousel */
+    .car-card {
+      background: var(--card-bg); border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);
+      height: 100%; display: flex; flex-direction: column; animation: fadeUp 0.35s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .car-card.card-status-disponible {
+      background-color: #dcfce7;
+      border-color: #86efac;
+    }
+    .car-card.card-status-encours {
+      background-color: #ffedd5;
+      border-color: #fdba74;
+    }
+    .car-card.card-status-vendue {
+      background-color: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .car-img-wrapper {
+      position: relative; height: 220px; overflow: hidden;
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .car-img-wrapper img {
+      width: 100%; height: 100%; object-fit: contain;
+      padding: 6px; transition: transform 0.35s ease;
+    }
+    .car-card:hover .car-img-wrapper img { transform: scale(1.02); }
+
+    .card-photo-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; z-index: 3; transition: background 0.2s;
+    }
+    .card-photo-nav:hover { background: rgba(15, 23, 42, 0.96); }
+    .card-photo-prev { left: 10px; }
+    .card-photo-next { right: 10px; }
+
+    .badge-photo-count {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px);
+      color: #fff; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 20px; display: flex; align-items: center; gap: 4px; z-index: 3;
+    }
+
+    .badge-status {
+      position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.88);
+      color: #fff; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+      display: flex; align-items: center; gap: 5px; z-index: 2;
+    }
+    .badge-status.promo { background: #dc2626; }
+    .badge-year {
+      position: absolute; top: 12px; right: 12px; background: var(--accent);
+      color: #0f172a; font-weight: 800; font-size: 0.75rem; padding: 4px 10px; border-radius: 8px; z-index: 2;
+    }
+
+    .sale-status-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 50px;
+      margin-bottom: 8px; width: fit-content;
+    }
+    .sale-status-disponible {
+      background: #bbf7d0; color: #14532d; border: 1px solid #4ade80;
+    }
+    .sale-status-encours {
+      background: #fed7aa; color: #7c2d12; border: 1px solid #fb923c;
+    }
+    .sale-status-vendue {
+      background: #fecaca; color: #7f1d1d; border: 1px solid #f87171;
+    }
+
+    .car-body { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; }
+    .car-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; cursor: pointer; }
+    .car-price { font-family: 'Outfit', sans-serif; font-size: 1.28rem; font-weight: 800; color: #059669; margin-bottom: 12px; }
+    .car-price small { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+
+    .car-specs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(255, 255, 255, 0.72); padding: 10px 8px; border-radius: 12px; margin-bottom: 14px; text-align: center;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .spec-item { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .spec-item i { display: block; font-size: 0.9rem; color: var(--primary); margin-bottom: 3px; }
+
+    .car-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
+    .btn-call {
+      background: var(--primary); color: #fff; border-radius: 11px; padding: 10px;
+      font-size: 0.84rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+    .btn-wa {
+      background: var(--whatsapp); color: #fff; border-radius: 11px; padding: 10px;
+      font-size: 0.84rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+
+    /* Admin Multi-Photo Grid */
+    .admin-panel-card {
+      background: #fff; border-radius: var(--radius-lg); padding: 20px;
+      box-shadow: var(--shadow-md); border: 2px solid var(--accent);
+    }
+    .admin-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .admin-photo-slot {
+      position: relative;
+      height: 90px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+    .btn-remove-photo {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      border: none;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-slot-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .admin-car-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px; border: 1px solid var(--border-color);
+      border-radius: 14px; background: #fff; margin-bottom: 10px;
+    }
+    .admin-car-thumb {
+      width: 72px; height: 54px; border-radius: 10px; object-fit: contain;
+      background: #0f172a; padding: 3px; flex-shrink: 0;
+    }
+
+    /* Sell Card */
+    .sell-card {
+      background: #fff; border-radius: var(--radius-lg); padding: 22px 18px;
+      box-shadow: var(--shadow-md); border: 1px solid var(--border-color);
+    }
+    .sell-header-box {
+      background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 14px;
+      padding: 14px; margin-bottom: 18px; display: flex; align-items: center; gap: 12px;
+    }
+    .sell-header-icon {
+      width: 44px; height: 44px; background: var(--accent); color: #0f172a;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .btn-submit-sell {
+      background: linear-gradient(135deg, var(--whatsapp), #16a34a); color: #fff;
+      border: none; border-radius: 13px; padding: 14px; font-weight: 700; width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* Fullscreen Car Detail Modal */
+    .fullscreen-car-content {
+      background: var(--bg-light);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .fullscreen-car-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .fullscreen-car-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .modal-gallery-main {
+      position: relative;
+      background: #0f172a;
+      height: 44vh;
+      min-height: 230px;
+      max-height: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-car-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      cursor: zoom-in;
+    }
+    .btn-zoom-photo {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(245, 158, 11, 0.92);
+      color: #0f172a;
+      border: none;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 3;
+    }
+    .modal-thumbs-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 4px 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .modal-thumbs-row::-webkit-scrollbar { display: none; }
+    .modal-thumb {
+      width: 68px;
+      height: 52px;
+      border-radius: 9px;
+      object-fit: contain;
+      background: #0f172a;
+      padding: 3px;
+      cursor: pointer;
+      opacity: 0.6;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .modal-thumb.active { opacity: 1; border-color: var(--accent); transform: scale(1.04); }
+
+    .fullscreen-car-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      padding: 12px 16px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    /* Image Lightbox Overlay */
+    #imageLightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.96);
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox-top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.85), transparent);
+      z-index: 3002;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .lightbox-nav-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      z-index: 3002;
+    }
+    .lightbox-nav-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .lightbox-prev { left: 14px; }
+    .lightbox-next { right: 14px; }
+
+    /* Loading Overlay */
+    #loadingOverlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px); z-index: 2000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+    }
+
+    /* Fixed Main Page Credit Footer */
+    .fixed-credit-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 1040;
+      letter-spacing: 0.2px;
+    }
+    .fixed-credit-footer span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 64px; }
+      .hero-title { font-size: 2.3rem; }
+      .brand-title { font-size: 1.15rem; }
+      .admin-photos-grid { grid-template-columns: repeat(6, 1fr); }
+      .modal-gallery-main { height: 50vh; max-height: 460px; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- ===== LANDING PAGE ===== -->
-    <div id="landingPage">
-        <!-- Header landing (sans icône main) -->
-        <div class="landing-header">
-            <i class="fas fa-store-alt" style="margin-right:8px;"></i> Bienvenue sur MarketPlace, votre plateforme d'annonces gratuite !
-        </div>
+  <!-- Loading Spinner -->
+  <div id="loadingOverlay" class="d-none">
+    <div class="spinner-border text-warning mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+    <div class="fw-bold" id="loadingText">Chargement en cours...</div>
+  </div>
 
-        <!-- Centre -->
-        <div class="landing-center">
-            <div class="logo-icon"><i class="fas fa-store-alt"></i></div>
-            <h1>MarketPlace</h1>
-            <p>Déposez vos annonces gratuitement et trouvez ce que vous cherchez en un clin d'œil.</p>
-            <button class="btn-enter" id="enterAppBtn">
-                <i class="fas fa-arrow-right"></i> Entrer
-            </button>
-            <small style="margin-top:1.5rem;opacity:0.5;font-size:0.75rem;">🔒 Admin : cliquez sur le cadenas en haut</small>
-        </div>
-
-        <!-- Footer landing -->
-        <div class="landing-footer">
-            <i class="fas fa-question-circle"></i> Pour toute question, suggestion ou réclamation,
-            <button class="contact-link" id="contactLinkLanding">Contactez l'admin ici</button>
-            <i class="fas fa-arrow-right"></i>
-        </div>
+  <!-- Lightbox Plein Écran Image -->
+  <div id="imageLightbox" class="d-none" onclick="closeImageLightbox(event)">
+    <div class="lightbox-top-bar" onclick="event.stopPropagation()">
+      <span class="fw-bold small" id="lightboxCounter">Photo 1 / 1</span>
+      <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3" onclick="closeImageLightbox()">
+        <i class="fa-solid fa-xmark me-1"></i> Fermer
+      </button>
     </div>
 
-    <!-- ===== MAIN APP ===== -->
-    <div id="mainApp" style="display:none;">
+    <button type="button" class="lightbox-nav-btn lightbox-prev d-none" id="lightboxPrevBtn" onclick="event.stopPropagation(); changeLightboxPhoto
 
-        <!-- HEADER -->
-        <header class="app-header">
-            <a href="#" class="brand" id="goHomeBtn">
-                <i class="fas fa-store-alt"></i>
-                <span>MarketPlace</span>
-            </a>
-            <div class="header-actions">
-                <button class="btn-icon" id="adminLockBtn" title="Admin">
-                    <i class="fas fa-lock"></i>
-                    <span class="badge-dot"></span>
-                </button>
+(-1)">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <img src="" id="lightboxImg" class="lightbox-img" alt="Aperçu agrandi" onclick="event.stopPropagation()">
+
+    <button type="button" class="lightbox-nav-btn lightbox-next d-none" id="lightboxNextBtn" onclick="event.stopPropagation(); changeLightboxPhoto
+
+(1)">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="app-navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="#" class="brand-logo" onclick="switchTab('buy')">
+        <div class="brand-icon"><i class="fa-solid fa-car-side"></i></div>
+        <div>
+          <span class="brand-title">GARAGE LHAJ SIMOHAMED</span>
+          <span class="brand-subtitle">Achat • Vente • Reprise</span>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn-admin-lock" id="adminToggleBtn" onclick="openAdminAuth()">
+          <i class="fa-solid fa-lock" id="adminLockIcon"></i>
+          <span id="adminBtnLabel">Admin</span>
+        </button>
+
+        <a href="https://wa.me/212661439062?text=Salam%20GARAGE%20LHAJ%20SIMOHAMED%2C%20bghit%20ntwasal%20m3akom." target="_blank" class="nav-cta-
+
+btn">
+          <i class="fa-brands fa-whatsapp fs-6"></i>
+          <span class="d-none d-sm-inline">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="heroBanner">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> GARAGE LHAJ SIMOHAMED • Paiement Cash & Reprise</div>
+          <h1 class="hero-title">Achetez ou Vendez votre voiture <span>en toute confiance</span></h1>
+          <p class="hero-desc">Voitures contrôlées, kilométrage garanti et démarches rapides. Vous voulez vendre votre véhicule ? Estimation 
+
+immédiate et paiement rapide !</p>
+
+          <div class="hero-actions">
+            <button class="btn-hero-buy" onclick="switchTab('buy')"><i class="fa-solid fa-car"></i> Voir le Stock</button>
+            <button class="btn-hero-sell" onclick="switchTab('sell')"><i class="fa-solid fa-hand-holding-dollar"></i> Vendre ma Voiture</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Mode Switcher -->
+    <div class="mode-switcher-wrapper" id="publicTabsWrapper">
+      <div class="mode-switcher">
+        <button class="mode-tab active" id="tab-buy" onclick="switchTab('buy')">
+          <i class="fa-solid fa-tags"></i> Voitures à Vendre
+        </button>
+        <button class="mode-tab" id="tab-sell" onclick="switchTab('sell')">
+          <i class="fa-solid fa-sack-dollar"></i> Vendre ma Voiture
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION 1: SHOWROOM (ACHETER) -->
+    <section id="section-buy" class="mt-3">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Rechercher marque, modèle (ex: Clio, Golf, Tucson...)" onkeyup="filterCars()">
+      </div>
+
+      <div class="brand-scroll" id="brandPills">
+        <button class="brand-pill active" data-brand="ALL" onclick="selectBrand('ALL', this)">Toutes</button>
+        <button class="brand-pill" data-brand="Dacia" onclick="selectBrand('Dacia', this)">Dacia</button>
+        <button class="brand-pill" data-brand="Renault" onclick="selectBrand('Renault', this)">Renault</button>
+        <button class="brand-pill" data-brand="Volkswagen" onclick="selectBrand('Volkswagen', this)">Volkswagen</button>
+        <button class="brand-pill" data-brand="Peugeot" onclick="selectBrand('Peugeot', this)">Peugeot</button>
+        <button class="brand-pill" data-brand="Hyundai" onclick="selectBrand('Hyundai', this)">Hyundai</button>
+        <button class="brand-pill" data-brand="Mercedes" onclick="selectBrand('Mercedes', this)">Mercedes</button>
+      </div>
+
+      <div class="filter-row">
+        <select class="form-select filter-select" id="statusFilter" onchange="filterCars()">
+          <option value="ALL">Statut : Tous</option>
+          <option value="Disponible">Disponible</option>
+          <option value="En cours de finaliser la vente">En cours de finaliser la vente</option>
+          <option value="Vendue">Vendue</option>
+        </select>
+
+        <select class="form-select filter-select" id="fuelFilter" onchange="filterCars()">
+          <option value="ALL">Carburant : Tous</option>
+          <option value="Diesel">Diesel</option>
+          <option value="Essence">Essence</option>
+          <option value="Hybride">Hybride</option>
+        </select>
+
+        <select class="form-select filter-select" id="gearFilter" onchange="filterCars()">
+          <option value="ALL">Boîte : Toutes</option>
+          <option value="Manuelle">Manuelle</option>
+          <option value="Automatique">Automatique</option>
+        </select>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-3 mb-2">
+        <span class="fw-bold text-dark" style="font-size: 0.92rem;">
+          <i class="fa-solid fa-circle-check text-success me-1"></i> Véhicules
+        </span>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-shuffle" onclick="reshuffleAndRender()">
+            <i class="fa-solid fa-shuffle"></i> Aléatoire
+          </button>
+          <span class="badge bg-dark rounded-pill" id="carsCount">0 voitures</span>
+        </div>
+      </div>
+
+      <div class="row g-3" id="carsGrid"></div>
+
+      <div id="emptyState" class="text-center py-5 d-none">
+        <i class="fa-solid fa-car-burst fa-3x text-muted mb-3"></i>
+        <h5 class="fw-bold">Aucune voiture trouvée</h5>
+        <p class="text-muted small">Essayez de modifier vos filtres ou contactez-nous sur WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VENDRE MA VOITURE -->
+    <section id="section-sell" class="mt-4 d-none">
+      <div class="sell-card">
+        <div class="sell-header-box">
+          <div class="sell-header-icon"><i class="fa-solid fa-handshake"></i></div>
+          <div>
+            <h5 class="fw-bold mb-1" style="font-size: 1rem;">Vendez votre voiture rapidement</h5>
+            <p class="mb-0 text-dark text-justify-block" style="font-size: 0.8rem;">Envoyez les infos de votre voiture directement sur notre 
+
+WhatsApp.</p>
+          </div>
+        </div>
+
+        <form id="sellForm" onsubmit="handleSellSubmit(event)">
+          <div class="row g-3 align-items-end">
+            <div class="col-12">
+              <label class="form-label fw-bold small">Marque & Modèle *</label>
+              <input type="text" class="form-control" id="sellModel" placeholder="Ex: Dacia Duster, Golf 7..." required>
             </div>
-        </header>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Année *</label>
+              <input type="number" class="form-control" id="sellYear" placeholder="2019" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Kilométrage (km) *</label>
+              <input type="number" class="form-control" id="sellKm" placeholder="115000" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Carburant *</label>
+              <select class="form-select" id="sellFuel">
+                <option value="Diesel">Diesel</option>
+                <option value="Essence">Essence</option>
+                <option value="Hybride">Hybride</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Boîte *</label>
+              <select class="form-select" id="sellGear">
+                <option value="Manuelle">Manuelle</option>
+                <option value="Automatique">Automatique</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Prix souhaité (DH)</label>
+              <input type="number" class="form-control" id="sellPrice" placeholder="125000">
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Type de prix *</label>
+              <select class="form-select" id="sellNegotiable">
+                <option value="Négociable">Négociable</option>
+                <option value="Non négociable">Non négociable</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold small">Votre Ville *</label>
+              <input type="text" class="form-control" id="sellCity" placeholder="Marrakech, Casa..." required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold small">Votre Numéro de Téléphone *</label>
+              <input type="tel" class="form-control" id="sellPhone" placeholder="06 XX XX XX XX" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold small">Remarques (Optionnel)</label>
+              <textarea class="form-control" id="sellNotes" rows="2" placeholder="Première main, peinture d'origine..."></textarea>
+            </div>
+            <div class="col-12 mt-3">
+              <button type="submit" class="btn-submit-sell">
+                <i class="fa-brands fa-whatsapp fs-5"></i> Envoyer sur WhatsApp
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
 
-        <!-- MAIN CONTENT -->
-        <main class="container py-3" style="max-width:1200px;">
+    <!-- SECTION 3: ESPACE ADMIN -->
+    <section id="section-admin" class="mt-4 d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h4 class="fw-bold mb-0"><i class="fa-solid fa-gauge text-warning me-2"></i>Espace Administration</h4>
+          <small class="text-muted">Gestion du catalogue, statuts et véhicules en stock</small>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" onclick="logoutAdmin()">
+            <i class="fa-solid fa-right-from-bracket me-1"></i> Déconnexion
+          </button>
+        </div>
+      </div>
 
-            <!-- FILTERS -->
-            <div class="filters-bar">
-                <div class="filter-group">
-                    <select id="filterCategory">
-                        <option value="">Toutes catégories</option>
-                        <option value="Véhicules">🚗 Véhicules</option>
-                        <option value="Électronique">📱 Électronique</option>
-                        <option value="Immobilier">🏠 Immobilier</option>
-                        <option value="Emploi">💼 Emploi</option>
-                        <option value="Services">🛠 Services</option>
-                        <option value="Mode">👗 Mode</option>
-                        <option value="Maison & Jardin">🏡 Maison & Jardin</option>
-                        <option value="Animaux">🐾 Animaux</option>
-                        <option value="Loisirs">🎮 Loisirs</option>
-                        <option value="Sport">⚽ Sport</option>
-                        <option value="Meubles">🪑 Meubles</option>
-                        <option value="Informatique">💻 Informatique</option>
-                        <option value="Téléphonie">📞 Téléphonie</option>
-                        <option value="Bricolage">🔧 Bricolage</option>
-                        <option value="Jardinage">🌱 Jardinage</option>
-                        <option value="Alimentation">🍎 Alimentation</option>
-                        <option value="Livres">📚 Livres</option>
-                        <option value="Musique">🎵 Musique</option>
-                        <option value="Cinéma">🎬 Cinéma</option>
-                        <option value="Jeux vidéo">🕹️ Jeux vidéo</option>
-                        <option value="Autre">📦 Autre</option>
-                    </select>
+      <!-- Formulaire Ajout / Modification -->
+      <div class="admin-panel-card mb-4">
+        <h5 class="fw-bold mb-3" id="adminFormTitle">
+          <i class="fa-solid fa-circle-plus text-success me-1"></i> Ajouter un nouveau véhicule
+        </h5>
+
+        <form id="adminCarForm" onsubmit="handleAdminSave(event)">
+          <input type="hidden" id="editCarId">
+          <div class="row g-3">
+            <div class="col-6">
+              <label class="form-label fw-bold small">Marque *</label>
+              <input type="text" class="form-control" id="adminBrand" placeholder="Ex: Dacia, Renault..." required>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Modèle complet *</label>
+              <input type="text" class="form-control" id="adminModel" placeholder="Ex: Dacia Sandero Stepway" required>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label class="form-label fw-bold small">Année *</label>
+              <input type="number" class="form-control" id="adminYear" placeholder="2022" required>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label fw-bold small">Prix (DH) *</label>
+              <input type="number" class="form-control" id="adminPrice" placeholder="145000" required>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label fw-bold small">Prix *</label>
+              <select class="form-select" id="adminNegotiable">
+                <option value="Négociable">Négociable</option>
+                <option value="Non négociable">Non négociable</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label fw-bold small">Statut *</label>
+              <select class="form-select" id="adminStatus">
+                <option value="Disponible">Disponible</option>
+                <option value="En cours de finaliser la vente">En cours de finaliser la vente</option>
+                <option value="Vendue">Vendue</option>
+              </select>
+            </div>
+
+            <div class="col-4">
+              <label class="form-label fw-bold small">Carburant *</label>
+              <select class="form-select" id="adminFuel">
+                <option value="Diesel">Diesel</option>
+                <option value="Essence">Essence</option>
+                <option value="Hybride">Hybride</option>
+                <option value="Électrique">Électrique</option>
+              </select>
+            </div>
+            <div class="col-4">
+              <label class="form-label fw-bold small">Boîte *</label>
+              <select class="form-select" id="adminGear">
+                <option value="Manuelle">Manuelle</option>
+                <option value="Automatique">Automatique</option>
+              </select>
+            </div>
+            <div class="col-4">
+              <label class="form-label fw-bold small">Kilométrage *</label>
+              <input type="text" class="form-control" id="adminKm" placeholder="65 000 km" required>
+            </div>
+
+            <div class="col-6">
+              <label class="form-label fw-bold small">Badge (Étiquette)</label>
+              <input type="text" class="form-control" id="adminBadge" placeholder="Ex: 1ère Main, Top Offre">
+            </div>
+            <div class="col-6 d-flex align-items-end">
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="adminPromo">
+                <label class="form-check-label fw-bold small" for="adminPromo">Mettre en avant (Promo)</label>
+              </div>
+            </div>
+
+            <!-- Multi-Photos (1 à 6) -->
+            <div class="col-12">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label fw-bold small mb-0">
+                  <i class="fa-solid fa-images text-primary me-1"></i> Photos du véhicule (1 à 6 max)
+                </label>
+                <span class="badge bg-secondary" id="adminPhotoCounter">0 / 6 photos</span>
+              </div>
+              <input type="file" class="form-control" id="adminImageFile" accept="image/*" multiple onchange="handleAdminPhotosSelect(event)">
+              <small class="text-muted d-block mt-1 text-justify-block" style="font-size: 0.75rem;">
+                Vous pouvez sélectionner entre 1 et 6 photos selon les vues disponibles. La 1ère photo sera la couverture.
+              </small>
+              <div id="adminPhotosPreviewGrid" class="admin-photos-grid d-none"></div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-bold small">Description & Options *</label>
+              <textarea class="form-control" id="adminDesc" rows="2" placeholder="Ex: Toutes options, caméra de recul, peinture d'origine..." 
+
+required></textarea>
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+              <button type="submit" class="btn btn-success fw-bold py-2 flex-grow-1 rounded-3" id="adminSaveBtn">
+                <i class="fa-solid fa-check-circle me-1"></i> Publier le véhicule
+              </button>
+              <button type="button" class="btn btn-secondary fw-bold py-2 rounded-3 d-none" id="adminCancelEditBtn" onclick="resetAdminForm()">
+                Annuler
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Liste des voitures pour Modifier / Supprimer -->
+      <h5 class="fw-bold mb-3">
+        <i class="fa-solid fa-list-check text-primary me-1"></i> Parc Automobile (<span id="adminStockCount">0</span>)
+      </h5>
+      <div id="adminCarsList"></div>
+    </section>
+  </main>
+
+  <!-- Modal Plein Écran Détails Voiture -->
+  <div class="modal fade" id="carDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content fullscreen-car-content">
+
+        <!-- Header fixe en haut de la modale -->
+        <div class="fullscreen-car-header">
+          <div class="d-flex align-items-center gap-2 overflow-hidden">
+            <span class="badge bg-warning text-dark fw-bold" id="modalYear">2021</span>
+            <h5 class="fw-bold mb-0 text-truncate" id="modalTitle">Voiture</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+
+        <!-- Corps défilant avec Galerie & Infos -->
+        <div class="fullscreen-car-body">
+          <div class="container" style="max-width: 960px;">
+            <div class="row g-3 align-items-start">
+              <div class="col-12 col-lg-7">
+                <div class="modal-gallery-main">
+                  <img src="" id="modalImg" class="modal-car-img" alt="Voiture" onclick="openImageLightbox()" onerror="handleImgFallback(this)">
+
+                  <button type="button" class="card-photo-nav card-photo-prev d-none" id="modalPrevBtn" onclick="changeModalPhoto(-1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <button type="button" class="card-photo-nav card-photo-next d-none" id="modalNextBtn" onclick="changeModalPhoto(1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+
+                  <button type="button" class="btn-zoom-photo" onclick="openImageLightbox()">
+                    <i class="fa-solid fa-expand"></i> Agrandir
+                  </button>
+
+                  <span class="badge-photo-count" id="modalPhotoCounter">
+                    <i class="fa-solid fa-camera"></i> 1 / 1
+                  </span>
                 </div>
-                <div class="filter-group">
-                    <select id="filterCity">
-                        <option value="">Toutes villes</option>
-                        <option value="Casablanca">Casablanca</option>
-                        <option value="Rabat">Rabat</option>
-                        <option value="Marrakech">Marrakech</option>
-                        <option value="Tanger">Tanger</option>
-                        <option value="Fès">Fès</option>
-                        <option value="Agadir">Agadir</option>
-                        <option value="Meknès">Meknès</option>
-                        <option value="Oujda">Oujda</option>
-                        <option value="Tétouan">Tétouan</option>
-                        <option value="Kénitra">Kénitra</option>
-                        <option value="Salé">Salé</option>
-                        <option value="Nador">Nador</option>
-                        <option value="Safi">Safi</option>
-                        <option value="Beni Mellal">Beni Mellal</option>
-                        <option value="El Jadida">El Jadida</option>
-                        <option value="Taza">Taza</option>
-                        <option value="Settat">Settat</option>
-                        <option value="Larache">Larache</option>
-                        <option value="Khemisset">Khemisset</option>
-                        <option value="Khouribga">Khouribga</option>
-                        <option value="Ouarzazate">Ouarzazate</option>
-                        <option value="Laâyoune">Laâyoune</option>
-                        <option value="Dakhla">Dakhla</option>
-                        <option value="Essaouira">Essaouira</option>
-                        <option value="Chefchaouen">Chefchaouen</option>
-                        <option value="Azrou">Azrou</option>
-                        <option value="Ifrane">Ifrane</option>
-                        <option value="Midelt">Midelt</option>
-                        <option value="Errachidia">Errachidia</option>
-                        <option value="Guercif">Guercif</option>
-                        <option value="Sidi Kacem">Sidi Kacem</option>
-                        <option value="Sidi Slimane">Sidi Slimane</option>
-                        <option value="Berrechid">Berrechid</option>
-                        <option value="Mohammédia">Mohammédia</option>
-                        <option value="Témara">Témara</option>
-                        <option value="Aït Melloul">Aït Melloul</option>
-                        <option value="Inezgane">Inezgane</option>
-                        <option value="Tiznit">Tiznit</option>
-                        <option value="Zagora">Zagora</option>
-                        <option value="Tan-Tan">Tan-Tan</option>
-                        <option value="Boujdour">Boujdour</option>
-                        <option value="Smara">Smara</option>
-                        <option value="Autre">Autre</option>
-                    </select>
-                </div>
-            </div>
 
-            <!-- ADS GRID -->
-            <div id="adsContainer">
-                <div class="ads-grid" id="adsGrid"></div>
-            </div>
+                <!-- Miniatures cliquables -->
+                <div class="modal-thumbs-row d-none" id="modalThumbsRow"></div>
+              </div>
 
-        </main>
+              <div class="col-12 col-lg-5">
+                <div class="bg-white p-3 p-md-4 rounded-4 border shadow-sm">
+                  <div class="mb-2" id="modalStatusBadge"></div>
 
-        <!-- FOOTER APP -->
-        <footer class="app-footer">
-            <div class="footer-row">
-                <button class="footer-item" data-page="home" id="footerHome">
-                    <i class="fas fa-home"></i>
-                    <span>Accueil</span>
-                </button>
-                <button class="footer-item" data-page="add" id="footerAdd">
-                    <div class="fab-add">
-                        <i class="fas fa-plus"></i>
+                  <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-2">
+                    <span class="text-muted small fw-bold text-uppercase">Prix proposé</span>
+                    <div class="text-end">
+                      <h3 class="fw-extrabold text-success mb-0 d-inline" id="modalPrice">0 DH</h3>
+                      <small class="text-muted fw-semibold ms-1" id="modalNegotiable">/ Négociable</small>
                     </div>
-                    <span style="margin-top:2px;">Publier</span>
-                </button>
-                <button class="footer-item" data-page="admin" id="footerAdmin">
-                    <i class="fas fa-user-shield"></i>
-                    <span>Admin</span>
-                </button>
-            </div>
-            <div class="footer-credit">
-                <i class="fas fa-code"></i> Créé Par : M.Seddik ELidrissi <i class="fas fa-heart" style="color:#b21f1f;"></i>
-            </div>
-        </footer>
+                  </div>
 
-    </div>
+                  <p class="text-secondary small mb-3 text-justify-block" id="modalDesc" style="line-height: 1.55;"></p>
 
-    <!-- ===== ADMIN PANEL ===== -->
-    <div id="adminPanel">
-        <div class="admin-box">
-            <div class="admin-header">
-                <h4><i class="fas fa-user-shield"></i> Panneau Admin</h4>
-                <button class="btn-close-admin" id="closeAdminPanel"><i class="fas fa-times"></i></button>
+                  <div class="row g-2 text-center">
+                    <div class="col-4">
+                      <div class="p-2 bg-light rounded-3 border">
+                        <i class="fa-solid fa-gas-pump text-primary"></i>
+                        <div class="small fw-bold mt-1" id="modalFuel"></div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="p-2 bg-light rounded-3 border">
+                        <i class="fa-solid fa-gauge-high text-primary"></i>
+                        <div class="small fw-bold mt-1" id="modalKm"></div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="p-2 bg-light rounded-3 border">
+                        <i class="fa-solid fa-gears text-primary"></i>
+                        <div class="small fw-bold mt-1" id="modalGear"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div id="adminAdsList">
-                <p class="text-muted text-center py-3">Chargement des annonces...</p>
-            </div>
-            <div class="mt-3 text-center">
-                <button class="btn btn-outline-danger btn-sm" id="adminLogoutBtn">
-                    <i class="fas fa-sign-out-alt me-1"></i> Quitter l'admin
-                </button>
-            </div>
+          </div>
         </div>
+
+        <!-- Boutons Contact Fixes en Bas de la Modale -->
+        <div class="fullscreen-car-footer">
+          <div class="container" style="max-width: 960px;">
+            <div class="row g-2">
+              <div class="col-6">
+                <a href="tel:+212661439062" id="modalCallBtn" onclick="return handleCarContactClick(event, currentModalCarId)" class="btn btn-dark 
+
+w-100 py-2 fw-bold rounded-3 d-flex align-items-center justify-content-center gap-2">
+                  <i class="fa-solid fa-phone text-warning"></i>
+                  <span>Appeler</span>
+                </a>
+              </div>
+              <div class="col-6">
+                <a href="#" id="modalWaBtn" target="_blank" onclick="return handleCarContactClick(event, currentModalCarId)" class="btn btn-success 
+
+w-100 py-2 fw-bold rounded-3 d-flex align-items-center justify-content-center gap-2">
+                  <i class="fa-brands fa-whatsapp fs-5"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
+  </div>
 
-    <!-- ===== SCRIPTS ===== -->
-    <script>
-        // ============================================================
-        // DATA
-        // ============================================================
-        const STORAGE_KEY = 'marketplace_ads';
-        const ADMIN_PASSWORD = 'Seddik';
-        const CONTACT_PHONE = '212608975435'; // Numéro WhatsApp (sans +)
+  <!-- Footer Fixe Crédit Principal -->
+  <footer class="fixed-credit-footer">
+    Créé Par : <span>M.Seddik ELidrissi</span>
+  </footer>
 
-        let ads = [];
-        let currentFilter = { category: '', city: '' };
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-        // ============================================================
-        // INIT
-        // ============================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            loadAds();
-            renderAds();
+  <script>
+    // =========================================================================
+    // CONFIGURATION DU SERVEUR (COLLEZ VOTRE LIEN APPS SCRIPT CI-DESSOUS)
+    // =========================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwq4k7UmSkG4Cs-8IeCwqkSB98sOCWRooJHr6niiVohpMjqFBy0BDhwN2wNzNZmJeSz/exec";
 
-            // Landing
-            document.getElementById('enterAppBtn').addEventListener('click', enterApp);
-            document.getElementById('contactLinkLanding').addEventListener('click', openContactForm);
+    // Mots de passe acceptés pour l'accès Admin
+    const ADMIN_PASSWORDS = ["Seddik", "ISimo"];
 
-            // Admin
-            document.getElementById('adminLockBtn').addEventListener('click', openAdminAuth);
-            document.getElementById('footerAdmin').addEventListener('click', openAdminAuth);
-            document.getElementById('closeAdminPanel').addEventListener('click', closeAdminPanel);
-            document.getElementById('adminLogoutBtn').addEventListener('click', closeAdminPanel);
+    const GARAGE_NAME = "GARAGE LHAJ SIMOHAMED";
+    const GARAGE_PHONE = "212661439062";
+    const MAX_PHOTOS = 6;
+    const FALLBACK_CAR_IMAGE = "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80";
 
-            // Filters
-            document.getElementById('filterCategory').addEventListener('change', applyFilters);
-            document.getElementById('filterCity').addEventListener('change', applyFilters);
+    let carsData = [];
+    let selectedBrand = "ALL";
+    let adminPasswordSession = "";
+    let adminPhotosQueue = [];
+    let cardPhotoIndices = {};
+    let currentModalImages = [];
+    let currentModalIndex = 0;
+    let currentModalCarId = null;
 
-            // Footer nav
-            document.getElementById('footerHome').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-            document.getElementById('footerAdd').addEventListener('click', openAddAdModal);
-            document.getElementById('goHomeBtn').addEventListener('click', (e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
+    const carModal = new bootstrap.Modal(document.getElementById('carDetailModal'));
+
+    async function apiCall(payload) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("COLLEZ_ICI")) {
+        throw new Error("Le service n'est pas encore configuré.");
+      }
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!result.success) {
+        throw new Error(result.error || "Une erreur est survenue lors de l'opération.");
+      }
+      return result.data;
+    }
+
+    function showLoader(text = "Chargement en cours...") {
+      document.getElementById("loadingText").textContent = text;
+      document.getElementById("loadingOverlay").classList.remove("d-none");
+    }
+    function hideLoader() {
+      document.getElementById("loadingOverlay").classList.add("d-none");
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function shuffleCars(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function reshuffleAndRender() {
+      shuffleCars(carsData);
+      filterCars();
+    }
+
+    function formatPrice(price) {
+      return Number(price).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " DH";
+    }
+
+    function normalizeNegotiable(value) {
+      if (!value) return "Négociable";
+      const clean = value.toString().trim().toLowerCase();
+      return clean === "non négociable" || clean === "non negociable" ? "Non négociable" : "Négociable";
+    }
+
+    function normalizeSaleStatus(value) {
+      if (!value) return "Disponible";
+      const clean = value.toString().trim().toLowerCase();
+      if (clean === "vendue" || clean === "vendu") return "Vendue";
+      if (clean.includes("cours") || clean.includes("finaliser")) return "En cours de finaliser la vente";
+      return "Disponible";
+    }
+
+    function getCardStatusClass(status) {
+      const normalized = normalizeSaleStatus(status);
+      if (normalized === "Vendue") return "card-status-vendue";
+      if (normalized === "En cours de finaliser la vente") return "card-status-encours";
+      return "card-status-disponible";
+    }
+
+    function getStatusBadgeHtml(status) {
+      const normalized = normalizeSaleStatus(status);
+      if (normalized === "Vendue") {
+        return `<span class="sale-status-pill sale-status-vendue"><i class="fa-solid fa-circle-xmark"></i> Vendue</span>`;
+      }
+      if (normalized === "En cours de finaliser la vente") {
+        return `<span class="sale-status-pill sale-status-encours"><i class="fa-solid fa-clock"></i> En cours de finaliser la vente</span>`;
+      }
+      return `<span class="sale-status-pill sale-status-disponible"><i class="fa-solid fa-circle-check"></i> Disponible</span>`;
+    }
+
+    function handleCarContactClick(event, carId) {
+      if (!carId) return true;
+      const car = carsData.find(c => c.id.toString() === carId.toString());
+      if (!car) return true;
+
+      const status = normalizeSaleStatus(car.status);
+      const safeModel = escapeHtml(car.model);
+
+      if (status === "Vendue") {
+        event.preventDefault();
+        Swal.fire({
+          icon: "error",
+          title: "Voiture déjà vendue",
+          html: `Le véhicule <strong>${safeModel}</strong> est déjà <strong>vendu</strong>.<br>N'hésitez pas à consulter nos autres voitures 
+
+disponibles.`,
+          confirmButtonText: "Compris",
+          confirmButtonColor: "#0f172a"
         });
+        return false;
+      }
 
-        // ============================================================
-        // STORAGE
-        // ============================================================
-        function loadAds() {
-            const stored = localStorage.getItem(STORAGE_KEY);
-            if (stored) {
-                try { ads = JSON.parse(stored); } catch (e) { ads = []; }
+      if (status === "En cours de finaliser la vente") {
+        event.preventDefault();
+        Swal.fire({
+          icon: "warning",
+          title: "Vente en cours de finalisation",
+          html: `Le véhicule <strong>${safeModel}</strong> est actuellement <strong>en cours de finalisation de vente avec une autre 
+
+personne</strong>.`,
+          confirmButtonText: "Compris",
+          confirmButtonColor: "#d97706"
+        });
+        return false;
+      }
+
+      return true;
+    }
+
+    function sanitizeImageUrl(url) {
+      if (!url || typeof url !== "string") return FALLBACK_CAR_IMAGE;
+      const trimmed = url.trim();
+      if (trimmed.startsWith("data:image/")) return trimmed;
+
+      const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)|[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && trimmed.includes("drive.google.com")) {
+        const fileId = driveMatch[1] || driveMatch[2];
+        return `https://lh3.googleusercontent.com/d/${fileId}=w1000`;
+      }
+      return trimmed;
+    }
+
+    function handleImgFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "1";
+      imgEl.src = FALLBACK_CAR_IMAGE;
+    }
+
+    function getCarWhatsAppUrl(car) {
+      const negoLabel = normalizeNegotiable(car.negotiable);
+      const statusLabel = normalizeSaleStatus(car.status);
+      const lines = [
+        `Salam ${GARAGE_NAME},`,
+        `bghit nstafsar 3la had la voiture li f le site :`,
+        `- Modèle : ${car.model}`,
+        `- Année : ${car.year}`,
+        `- Statut : ${statusLabel}`,
+        `- Prix : ${formatPrice(car.price)} (${negoLabel})`,
+        `- Carburant : ${car.fuel}`,
+        `- Km : ${car.km}`,
+        `- Boîte : ${car.gear}`
+      ];
+      return `https://wa.me/${GARAGE_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+    }
+
+    function normalizeCarImages(car) {
+      if (Array.isArray(car.images) && car.images.length > 0) {
+        return car.images.map(sanitizeImageUrl).filter(Boolean);
+      }
+      if (car.image) return [sanitizeImageUrl(car.image)];
+      return [FALLBACK_CAR_IMAGE];
+    }
+
+    async function loadCarsFromBackend() {
+      showLoader("Chargement du catalogue...");
+      try {
+        const data = await apiCall({ action: "getCars" });
+        carsData = shuffleCars((data || []).map(c => ({
+          ...c,
+          images: normalizeCarImages(c),
+          negotiable: normalizeNegotiable(c.negotiable),
+          status: normalizeSaleStatus(c.status)
+        })));
+        filterCars();
+        renderAdminList();
+      } catch (err) {
+        Swal.fire("Information", err.message, "warning");
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function cycleCardPhoto(event, carId, step) {
+      event.stopPropagation();
+      const car = carsData.find(c => c.id.toString() === carId.toString());
+      if (!car || car.images.length <= 1) return;
+
+      const current = cardPhotoIndices[carId] || 0;
+      const next = (current + step + car.images.length) % car.images.length;
+      cardPhotoIndices[carId] = next;
+
+      const imgEl = document.getElementById(`card-img-${carId}`);
+      const countEl = document.getElementById(`card-count-${carId}`);
+      if (imgEl) imgEl.src = car.images[next];
+      if (countEl) countEl.innerHTML = `<i class="fa-solid fa-camera"></i> ${next + 1}/${car.images.length}`;
+    }
+
+    function renderCars(list) {
+      const grid = document.getElementById("carsGrid");
+      const emptyState = document.getElementById("emptyState");
+      document.getElementById("carsCount").textContent = `${list.length} voiture${list.length > 1 ? 's' : ''}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("d-none");
+        return;
+      }
+
+      emptyState.classList.add("d-none");
+      grid.innerHTML = list.map(car => {
+        const imgs = car.images;
+        const idx = cardPhotoIndices[car.id] || 0;
+        const hasMultiple = imgs.length > 1;
+        const negoLabel = normalizeNegotiable(car.negotiable);
+        const statusLabel = normalizeSaleStatus(car.status);
+        const statusCardClass = getCardStatusClass(statusLabel);
+
+        return `
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="car-card ${statusCardClass}">
+            <div class="car-img-wrapper" onclick="openCarModal('${car.id}')">
+              <img src="${imgs[idx]}" id="card-img-${car.id}" alt="${car.model}" loading="lazy" onerror="handleImgFallback(this)">
+              <span class="badge-status ${car.promo ? 'promo' : ''}">
+                <i class="fa-solid fa-star"></i> ${car.badge || 'Offre'}
+              </span>
+              <span class="badge-year">${car.year}</span>
+              ${hasMultiple ? `
+                <button type="button" class="card-photo-nav card-photo-prev" onclick="cycleCardPhoto(event, '${car.id}', -1)">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" class="card-photo-nav card-photo-next" onclick="cycleCardPhoto(event, '${car.id}', 1)">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              ` : ''}
+              <span class="badge-photo-count" id="card-count-${car.id}">
+                <i class="fa-solid fa-camera"></i> ${idx + 1}/${imgs.length}
+              </span>
+            </div>
+            <div class="car-body">
+              ${getStatusBadgeHtml(statusLabel)}
+              <h3 class="car-title" onclick="openCarModal('${car.id}')">${car.model}</h3>
+              <div class="car-price">${formatPrice(car.price)} <small>/ ${negoLabel}</small></div>
+
+              <div class="car-specs">
+                <div class="spec-item"><i class="fa-solid fa-gas-pump"></i>${car.fuel}</div>
+                <div class="spec-item"><i class="fa-solid fa-gauge-high"></i>${car.km}</div>
+                <div class="spec-item"><i class="fa-solid fa-gears"></i>${car.gear}</div>
+              </div>
+
+              <div class="car-actions">
+                <a href="tel:+${GARAGE_PHONE}" class="btn-call" onclick="return handleCarContactClick(event, '${car.id}')"><i class="fa-solid fa-
+
+phone"></i> Appeler</a>
+                <a href="${getCarWhatsAppUrl(car)}" target="_blank" class="btn-wa" onclick="return handleCarContactClick(event, '${car.id}')"><i 
+
+class="fa-brands fa-whatsapp fs-6"></i> WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `}).join("");
+    }
+
+    function filterCars() {
+      const search = document.getElementById("searchInput").value.toLowerCase().trim();
+      const status = document.getElementById("statusFilter").value;
+      const fuel = document.getElementById("fuelFilter").value;
+      const gear = document.getElementById("gearFilter").value;
+
+      const filtered = carsData.filter(car => {
+        const matchBrand = selectedBrand === "ALL" || (car.brand && car.brand.toLowerCase() === selectedBrand.toLowerCase());
+        const matchSearch = (car.model && car.model.toLowerCase().includes(search)) || (car.brand && car.brand.toLowerCase().includes(search)) || 
+
+car.year.toString().includes(search);
+        const matchStatus = status === "ALL" || normalizeSaleStatus(car.status) === status;
+        const matchFuel = fuel === "ALL" || car.fuel === fuel;
+        const matchGear = gear === "ALL" || car.gear === gear;
+        return matchBrand && matchSearch && matchStatus && matchFuel && matchGear;
+      });
+
+      renderCars(filtered);
+    }
+
+    function selectBrand(brand, btn) {
+      selectedBrand = brand;
+      document.querySelectorAll(".brand-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterCars();
+    }
+
+    function switchTab(mode) {
+      document.getElementById("section-admin").classList.add("d-none");
+      document.getElementById("heroBanner").classList.remove("d-none");
+      document.getElementById("publicTabsWrapper").classList.remove("d-none");
+
+      const buySec = document.getElementById("section-buy");
+      const sellSec = document.getElementById("section-sell");
+      const tabBuy = document.getElementById("tab-buy");
+      const tabSell = document.getElementById("tab-sell");
+
+      if (mode === "buy") {
+        buySec.classList.remove("d-none");
+        sellSec.classList.add("d-none");
+        tabBuy.classList.add("active");
+        tabSell.classList.remove("active");
+      } else {
+        buySec.classList.add("d-none");
+        sellSec.classList.remove("d-none");
+        tabBuy.classList.remove("active");
+        tabSell.classList.add("active");
+      }
+    }
+
+    function openCarModal(id) {
+      const car = carsData.find(c => c.id.toString() === id.toString());
+      if (!car) return;
+
+      currentModalCarId = car.id;
+      currentModalImages = car.images;
+      currentModalIndex = cardPhotoIndices[id] || 0;
+
+      document.getElementById("modalYear").textContent = car.year;
+      document.getElementById("modalTitle").textContent = car.model;
+      document.getElementById("modalStatusBadge").innerHTML = getStatusBadgeHtml(car.status);
+      document.getElementById("modalPrice").textContent = formatPrice(car.price);
+      document.getElementById("modalNegotiable").textContent = `/ ${normalizeNegotiable(car.negotiable)}`;
+      document.getElementById("modalDesc").textContent = car.description;
+      document.getElementById("modalFuel").textContent = car.fuel;
+      document.getElementById("modalKm").textContent = car.km;
+      document.getElementById("modalGear").textContent = car.gear;
+      document.getElementById("modalWaBtn").href = getCarWhatsAppUrl(car);
+
+      updateModalGalleryUI();
+      carModal.show();
+    }
+
+    function changeModalPhoto(step) {
+      if (currentModalImages.length <= 1) return;
+      currentModalIndex = (currentModalIndex + step + currentModalImages.length) % currentModalImages.length;
+      updateModalGalleryUI();
+    }
+
+    function selectModalPhoto(index) {
+      currentModalIndex = index;
+      updateModalGalleryUI();
+    }
+
+    function updateModalGalleryUI() {
+      document.getElementById("modalImg").src = currentModalImages[currentModalIndex];
+      document.getElementById("modalPhotoCounter").innerHTML = `<i class="fa-solid fa-camera"></i> ${currentModalIndex + 1} / 
+
+${currentModalImages.length}`;
+
+      const prevBtn = document.getElementById("modalPrevBtn");
+      const nextBtn = document.getElementById("modalNextBtn");
+      const thumbsRow = document.getElementById("modalThumbsRow");
+
+      if (currentModalImages.length > 1) {
+        prevBtn.classList.remove("d-none");
+        nextBtn.classList.remove("d-none");
+        thumbsRow.classList.remove("d-none");
+        thumbsRow.innerHTML = currentModalImages.map((src, idx) => `
+          <img src="${src}" class="modal-thumb ${idx === currentModalIndex ? 'active' : ''}" onclick="selectModalPhoto(${idx})" alt="Vue ${idx + 1}" 
+
+onerror="handleImgFallback(this)">
+        `).join("");
+      } else {
+        prevBtn.classList.add("d-none");
+        nextBtn.classList.add("d-none");
+        thumbsRow.classList.add("d-none");
+      }
+    }
+
+    function openImageLightbox() {
+      if (!currentModalImages.length) return;
+      document.getElementById("imageLightbox").classList.remove("d-none");
+      updateLightboxUI();
+    }
+
+    function closeImageLightbox(event) {
+      if (event && event.target !== document.getElementById("imageLightbox")) return;
+      document.getElementById("imageLightbox").classList.add("d-none");
+    }
+
+    function changeLightboxPhoto(step) {
+      if (currentModalImages.length <= 1) return;
+      currentModalIndex = (currentModalIndex + step + currentModalImages.length) % currentModalImages.length;
+      updateModalGalleryUI();
+      updateLightboxUI();
+    }
+
+    function updateLightboxUI() {
+      document.getElementById("lightboxImg").src = currentModalImages[currentModalIndex];
+      document.getElementById("lightboxCounter").textContent = `Photo ${currentModalIndex + 1} / ${currentModalImages.length}`;
+      const prevBtn = document.getElementById("lightboxPrevBtn");
+      const nextBtn = document.getElementById("lightboxNextBtn");
+      if (currentModalImages.length > 1) {
+        prevBtn.classList.remove("d-none");
+        nextBtn.classList.remove("d-none");
+      } else {
+        prevBtn.classList.add("d-none");
+        nextBtn.classList.add("d-none");
+      }
+    }
+
+    function cleanSingleLine(value) {
+      return String(value || "").replace(/\s+/g, " ").trim();
+    }
+
+    function handleSellSubmit(e) {
+      e.preventDefault();
+      const model = cleanSingleLine(document.getElementById("sellModel").value);
+      const year = cleanSingleLine(document.getElementById("sellYear").value);
+      const km = cleanSingleLine(document.getElementById("sellKm").value);
+      const fuel = cleanSingleLine(document.getElementById("sellFuel").value);
+      const gear = cleanSingleLine(document.getElementById("sellGear").value);
+      const price = cleanSingleLine(document.getElementById("sellPrice").value);
+      const negotiable = normalizeNegotiable(document.getElementById("sellNegotiable").value);
+      const city = cleanSingleLine(document.getElementById("sellCity").value);
+      const phone = cleanSingleLine(document.getElementById("sellPhone").value);
+      const notes = cleanSingleLine(document.getElementById("sellNotes").value);
+
+      const priceLine = price ? `${formatPrice(price)} (${negotiable})` : `À estimer (${negotiable})`;
+
+      const lines = [
+        `Salam ${GARAGE_NAME},`,
+        `bghit nbi3 ma voiture :`,
+        `- Modèle : ${model}`,
+        `- Année : ${year}`,
+        `- Km : ${km} km`,
+        `- Carburant : ${fuel}`,
+        `- Boîte : ${gear}`,
+        `- Prix : ${priceLine}`,
+        `- Ville : ${city}`,
+        `- Tél : ${phone}`
+      ];
+
+      if (notes) {
+        lines.push(`- Remarques : ${notes}`);
+      }
+
+      window.open(`https://wa.me/${GARAGE_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`, '_blank');
+    }
+
+    /* ==========================================
+       ESPACE ADMINISTRATION ("Seddik" & "ISimo")
+       ========================================== */
+    function isAuthorizedLocalPassword(pwd) {
+      if (!pwd) return false;
+      return ADMIN_PASSWORDS.includes(pwd.trim());
+    }
+
+    async function verifyAdminAccess(enteredPassword) {
+      if (isAuthorizedLocalPassword(enteredPassword)) {
+        return true;
+      }
+      try {
+        return await apiCall({ action: "verifyPassword", password: enteredPassword });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openAdminAuth() {
+      if (adminPasswordSession) {
+        showAdminDashboard();
+        return;
+      }
+
+      Swal.fire({
+        title: 'Accès Administration',
+        input: 'password',
+        inputPlaceholder: 'Entrez votre mot de passe...',
+        confirmButtonText: 'Se connecter',
+        confirmButtonColor: '#0f172a',
+        showCancelButton: true,
+        cancelButtonText: 'Annuler',
+        preConfirm: (pass) => {
+          if (!pass) Swal.showValidationMessage('Veuillez saisir le mot de passe');
+          return pass;
+        }
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          showLoader("Vérification en cours...");
+          try {
+            const isValid = await verifyAdminAccess(result.value);
+            if (isValid) {
+              adminPasswordSession = result.value.trim();
+              showAdminDashboard();
+              Swal.fire({ toast: true, position: 'top', icon: 'success', title: 'Connexion réussie', showConfirmButton: false, timer: 2000 });
+            } else {
+              Swal.fire('Accès refusé', 'Mot de passe incorrect.', 'error');
             }
-            if (!ads || !ads.length) {
-                const sampleImg = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"%3E%3Crect width="400" height="300" fill="%23dce1ea"/%3E%3Ctext x="200" y="150" font-family="Arial" font-size="20" fill="%238a8fa8" text-anchor="middle" dy=".3em"%3E📸 Image%3C/text%3E%3C/svg%3E';
-                ads = [{
-                    id: 1,
-                    title: 'iPhone 14 Pro Max',
-                    message: 'Très bon état, 256GB, noir, avec chargeur et coque.',
-                    price: '6200',
-                    category: 'Électronique',
-                    city: 'Casablanca',
-                    phone: '0612345678',
-                    images: [sampleImg],
-                    createdAt: Date.now() - 86400000
-                }, {
-                    id: 2,
-                    title: 'Appartement 2 pièces',
-                    message: 'Centre ville, tout équipé, vue sur mer, proche commodités.',
-                    price: '450000',
-                    category: 'Immobilier',
-                    city: 'Rabat',
-                    phone: '0623456789',
-                    images: [sampleImg, sampleImg],
-                    createdAt: Date.now() - 172800000
-                }, {
-                    id: 3,
-                    title: 'Toyota Corolla 2020',
-                    message: 'Diesel, 80 000 km, entretien suivi, climatisation, GPS.',
-                    price: '125000',
-                    category: 'Véhicules',
-                    city: 'Marrakech',
-                    phone: '0634567890',
-                    images: [sampleImg],
-                    createdAt: Date.now() - 259200000
-                }, {
-                    id: 4,
-                    title: 'Tondeuse à gazon',
-                    message: 'Electrique, 1800W, largeur 42cm, comme neuve.',
-                    price: '650',
-                    category: 'Maison & Jardin',
-                    city: 'Tanger',
-                    phone: '0645678901',
-                    images: [],
-                    createdAt: Date.now() - 345600000
-                }, {
-                    id: 5,
-                    title: 'Cours de maths en ligne',
-                    message: 'Prof expérimenté, tous niveaux, premier cours offert.',
-                    price: '150',
-                    category: 'Services',
-                    city: 'Fès',
-                    phone: '0656789012',
-                    images: [],
-                    createdAt: Date.now() - 432000000
-                }];
-                saveAds();
-            }
+          } catch (err) {
+            Swal.fire('Erreur', err.message, 'error');
+          } finally {
+            hideLoader();
+          }
         }
+      });
+    }
 
-        function saveAds() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(ads));
+    function showAdminDashboard() {
+      document.getElementById("heroBanner").classList.add("d-none");
+      document.getElementById("publicTabsWrapper").classList.add("d-none");
+      document.getElementById("section-buy").classList.add("d-none");
+      document.getElementById("section-sell").classList.add("d-none");
+      document.getElementById("section-admin").classList.remove("d-none");
+
+      document.getElementById("adminToggleBtn").classList.add("active-admin");
+      document.getElementById("adminLockIcon").className = "fa-solid fa-unlock";
+      renderAdminList();
+    }
+
+    function logoutAdmin() {
+      adminPasswordSession = "";
+      document.getElementById("adminToggleBtn").classList.remove("active-admin");
+      document.getElementById("adminLockIcon").className = "fa-solid fa-lock";
+      resetAdminForm();
+      switchTab("buy");
+    }
+
+    function compressFileToBase64(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement("canvas");
+            const MAX_WIDTH = 760;
+            const scale = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAdminPhotosSelect(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const remainingSlots = MAX_PHOTOS - adminPhotosQueue.length;
+      if (remainingSlots <= 0) {
+        Swal.fire("Limite atteinte", "Vous avez déjà atteint le maximum de 6 photos pour ce véhicule.", "info");
+        event.target.value = "";
+        return;
+      }
+
+      if (files.length > remainingSlots) {
+        Swal.fire("Maximum 6 photos", `Seules les ${remainingSlots} première(s) photo(s) supplémentaire(s) ont été ajoutées.`, "warning");
+      }
+
+      const filesToProcess = files.slice(0, remainingSlots);
+      showLoader("Préparation des photos...");
+      try {
+        for (const file of filesToProcess) {
+          const base64 = await compressFileToBase64(file);
+          adminPhotosQueue.push(base64);
         }
+        renderAdminPhotosPreview();
+      } finally {
+        event.target.value = "";
+        hideLoader();
+      }
+    }
 
-        function generateId() {
-            return Date.now() + Math.floor(Math.random() * 1000);
-        }
+    function removeAdminPhoto(index) {
+      adminPhotosQueue.splice(index, 1);
+      renderAdminPhotosPreview();
+    }
 
-        // ============================================================
-        // LANDING
-        // ============================================================
-        function enterApp() {
-            const landing = document.getElementById('landingPage');
-            landing.classList.add('hide');
-            setTimeout(() => {
-                landing.style.display = 'none';
-                document.getElementById('mainApp').style.display = 'block';
-                document.body.style.overflow = 'auto';
-            }, 600);
-        }
+    function renderAdminPhotosPreview() {
+      const grid = document.getElementById("adminPhotosPreviewGrid");
+      const counter = document.getElementById("adminPhotoCounter");
+      counter.textContent = `${adminPhotosQueue.length} / ${MAX_PHOTOS} photos`;
 
-        // ============================================================
-        // CONTACT FORM VIA WHATSAPP
-        // ============================================================
-        function openContactForm() {
-            Swal.fire({
-                title: '📩 Contactez l\'admin',
-                html: `
-                    <div style="text-align:left;">
-                        <div class="mb-2">
-                            <label class="form-label fw-bold">Votre Nom *</label>
-                            <input id="contactName" class="form-control" placeholder="Votre nom complet" />
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label fw-bold">Votre numéro de téléphone *</label>
-                            <input id="contactPhone" class="form-control" type="tel" placeholder="0612345678" />
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label fw-bold">Objet *</label>
-                            <input id="contactSubject" class="form-control" placeholder="Objet de votre message" />
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label fw-bold">Message *</label>
-                            <textarea id="contactMessage" class="form-control" rows="3" placeholder="Votre message..."></textarea>
-                        </div>
-                    </div>
-                `,
-                showCancelButton: true,
-                confirmButtonText: '📤 Envoyer via WhatsApp',
-                cancelButtonText: 'Annuler',
-                confirmButtonColor: '#25d366',
-                cancelButtonColor: '#8a8fa8',
-                preConfirm: () => {
-                    const name = document.getElementById('contactName').value.trim();
-                    const phone = document.getElementById('contactPhone').value.trim();
-                    const subject = document.getElementById('contactSubject').value.trim();
-                    const message = document.getElementById('contactMessage').value.trim();
+      if (adminPhotosQueue.length === 0) {
+        grid.classList.add("d-none");
+        grid.innerHTML = "";
+        return;
+      }
 
-                    if (!name || !phone || !subject || !message) {
-                        Swal.showValidationMessage('Tous les champs sont obligatoires');
-                        return false;
-                    }
-                    if (!/^\d{9,10}$/.test(phone.replace(/\s/g, ''))) {
-                        Swal.showValidationMessage('Numéro de téléphone invalide (ex: 0612345678)');
-                        return false;
-                    }
-                    const whatsappMsg = `Nom: ${name}\nTéléphone: ${phone}\nObjet: ${subject}\nMessage: ${message}`;
-                    return { whatsappMsg };
-                }
-            }).then(result => {
-                if (result.isConfirmed && result.value) {
-                    const { whatsappMsg } = result.value;
-                    const url = `https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent(whatsappMsg)}`;
-                    window.open(url, '_blank');
+      grid.classList.remove("d-none");
+      grid.innerHTML = adminPhotosQueue.map((src, idx) => `
+        <div class="admin-photo-slot">
+          <img src="${src}" alt="Photo ${idx + 1}">
+          <span class="photo-slot-badge">${idx === 0 ? 'Principale' : '#' + (idx + 1)}</span>
+          <button type="button" class="btn-remove-photo" onclick="removeAdminPhoto(${idx})" title="Retirer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join("");
+    }
 
-                    Swal.fire({
-                        icon: 'success',
-                        title: '✅ Message envoyé !',
-                        text: 'Merci de nous avoir contacté. Nous vous répondrons dans les plus brefs délais.',
-                        confirmButtonText: 'OK',
-                        confirmButtonColor: '#1a2a6c',
-                        allowOutsideClick: false
-                    });
-                }
+    async function handleAdminSave(e) {
+      e.preventDefault();
+
+      const negotiableValue = normalizeNegotiable(document.getElementById("adminNegotiable").value);
+      const statusValue = normalizeSaleStatus(document.getElementById("adminStatus").value);
+      const carObj = {
+        id: document.getElementById("editCarId").value,
+        brand: document.getElementById("adminBrand").value.trim(),
+        model: document.getElementById("adminModel").value.trim(),
+        year: document.getElementById("adminYear").value,
+        price: document.getElementById("adminPrice").value,
+        negotiable: negotiableValue,
+        status: statusValue,
+        fuel: document.getElementById("adminFuel").value,
+        gear: document.getElementById("adminGear").value,
+        km: document.getElementById("adminKm").value.trim(),
+        badge: document.getElementById("adminBadge").value.trim() || "Offre",
+        promo: document.getElementById("adminPromo").checked,
+        photosList: adminPhotosQueue,
+        description: document.getElementById("adminDesc").value.trim()
+      };
+
+      const newUploadsCount = adminPhotosQueue.filter(p => p.startsWith("data:image")).length;
+      showLoader(newUploadsCount > 0 ? `Envoi de ${newUploadsCount} photo(s) vers le stockage et enregistrement...` : "Enregistrement en cours...");
+
+      try {
+        const updatedCars = await apiCall({
+          action: "saveCar",
+          password: adminPasswordSession,
+          car: carObj
+        });
+        carsData = shuffleCars((updatedCars || []).map(c => ({
+          ...c,
+          images: normalizeCarImages(c),
+          negotiable: normalizeNegotiable(c.negotiable),
+          status: normalizeSaleStatus(c.status)
+        })));
+        filterCars();
+        renderAdminList();
+        resetAdminForm();
+        Swal.fire("Enregistré !", "Le véhicule et ses photos ont été publiés.", "success");
+      } catch (err) {
+        Swal.fire("Erreur", err.message, "error");
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function editCarAdmin(id) {
+      const car = carsData.find(c => c.id.toString() === id.toString());
+      if (!car) return;
+
+      document.getElementById("editCarId").value = car.id;
+      document.getElementById("adminBrand").value = car.brand;
+      document.getElementById("adminModel").value = car.model;
+      document.getElementById("adminYear").value = car.year;
+      document.getElementById("adminPrice").value = car.price;
+      document.getElementById("adminNegotiable").value = normalizeNegotiable(car.negotiable);
+      document.getElementById("adminStatus").value = normalizeSaleStatus(car.status);
+      document.getElementById("adminFuel").value = car.fuel;
+      document.getElementById("adminGear").value = car.gear;
+      document.getElementById("adminKm").value = car.km;
+      document.getElementById("adminBadge").value = car.badge;
+      document.getElementById("adminPromo").checked = car.promo;
+      document.getElementById("adminDesc").value = car.description;
+
+      adminPhotosQueue = [...normalizeCarImages(car)];
+      document.getElementById("adminImageFile").value = "";
+      renderAdminPhotosPreview();
+
+      document.getElementById("adminFormTitle").innerHTML = `<i class="fa-solid fa-pen-to-square text-warning me-1"></i> Modifier : ${car.model}`;
+      document.getElementById("adminSaveBtn").innerHTML = `<i class="fa-solid fa-check me-1"></i> Mettre à jour`;
+      document.getElementById("adminCancelEditBtn").classList.remove("d-none");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAdminForm() {
+      document.getElementById("adminCarForm").reset();
+      document.getElementById("editCarId").value = "";
+      document.getElementById("adminNegotiable").value = "Négociable";
+      document.getElementById("adminStatus").value = "Disponible";
+      adminPhotosQueue = [];
+      renderAdminPhotosPreview();
+      document.getElementById("adminFormTitle").innerHTML = `<i class="fa-solid fa-circle-plus text-success me-1"></i> Ajouter un nouveau véhicule`;
+      document.getElementById("adminSaveBtn").innerHTML = `<i class="fa-solid fa-check-circle me-1"></i> Publier le véhicule`;
+      document.getElementById("adminCancelEditBtn").classList.add("d-none");
+    }
+
+    function deleteCarAdmin(id, modelName) {
+      Swal.fire({
+        title: 'Supprimer ce véhicule ?',
+        text: `Voulez-vous vraiment retirer "${modelName}" du catalogue ?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#dc2626',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'Oui, supprimer',
+        cancelButtonText: 'Annuler'
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          showLoader("Suppression en cours...");
+          try {
+            const updatedCars = await apiCall({
+              action: "deleteCar",
+              password: adminPasswordSession,
+              id: id
             });
-        }
-
-        // ============================================================
-        // RENDER ADS
-        // ============================================================
-        function renderAds() {
-            const grid = document.getElementById('adsGrid');
-            const filtered = getFilteredAds();
-
-            if (!filtered.length) {
-                grid.innerHTML = `
-                    <div class="empty-state" style="grid-column:1/-1;">
-                        <i class="fas fa-box-open"></i>
-                        <h5>Aucune annonce trouvée</h5>
-                        <p class="text-muted">Ajustez vos filtres ou publiez une nouvelle annonce.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(ad => {
-                const images = ad.images && ad.images.length ? ad.images : [];
-                let imageHtml = '';
-                if (images.length === 1) {
-                    imageHtml = `<img src="${images[0]}" alt="Photo" class="single-image" />`;
-                } else if (images.length > 1) {
-                    const carouselId = `carousel-${ad.id}`;
-                    const items = images.map((img, idx) => `
-                        <div class="carousel-item ${idx === 0 ? 'active' : ''}">
-                            <img src="${img}" class="d-block w-100" alt="Photo ${idx+1}" style="height:100%;object-fit:contain;" />
-                        </div>
-                    `).join('');
-                    const indicators = images.map((_, idx) => `
-                        <button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${idx}" class="${idx === 0 ? 'active' : ''}" aria-label="Slide ${idx+1}"></button>
-                    `).join('');
-                    imageHtml = `
-                        <div id="${carouselId}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
-                            <div class="carousel-indicators">${indicators}</div>
-                            <div class="carousel-inner">${items}</div>
-                            <button class="carousel-control-prev" type="button" data-bs-target="#${carouselId}" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                            </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#${carouselId}" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
-                            </button>
-                        </div>
-                    `;
-                } else {
-                    imageHtml = `<div class="placeholder-icon"><i class="fas fa-image"></i></div>`;
-                }
-
-                return `
-                <div class="ad-card" data-id="${ad.id}">
-                    <div class="ad-image-wrapper">
-                        ${imageHtml}
-                        <span class="ad-badge">${ad.category || 'Général'}</span>
-                    </div>
-                    <div class="ad-body">
-                        <div class="ad-title">${escapeHtml(ad.title)}</div>
-                        <div class="ad-message">${escapeHtml(ad.message)}</div>
-                        <div class="ad-meta">
-                            <div class="ad-price">${formatPrice(ad.price)} <span>DH</span></div>
-                            <span class="ad-city"><i class="fas fa-map-pin me-1"></i>${escapeHtml(ad.city || 'N/A')}</span>
-                        </div>
-                        <div class="ad-actions">
-                            <a href="tel:${ad.phone}" class="btn-contact btn-call"><i class="fas fa-phone"></i> Appeler</a>
-                            <a href="https://wa.me/212${ad.phone.replace(/^0/, '')}" target="_blank" class="btn-contact btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-                        </div>
-                    </div>
-                </div>
-            `}).join('');
-
-            if (typeof bootstrap !== 'undefined' && bootstrap.Carousel) {
-                document.querySelectorAll('.carousel').forEach(el => {
-                    new bootstrap.Carousel(el, { ride: 'carousel', interval: 3000 });
-                });
-            }
-        }
-
-        function getFilteredAds() {
-            let result = [...ads];
-            if (currentFilter.category) {
-                result = result.filter(a => a.category === currentFilter.category);
-            }
-            if (currentFilter.city) {
-                result = result.filter(a => a.city === currentFilter.city);
-            }
-            result.sort((a, b) => b.createdAt - a.createdAt);
-            return result;
-        }
-
-        function applyFilters() {
-            currentFilter.category = document.getElementById('filterCategory').value;
-            currentFilter.city = document.getElementById('filterCity').value;
-            renderAds();
-        }
-
-        // ============================================================
-        // ADD AD
-        // ============================================================
-        function openAddAdModal() {
-            Swal.fire({
-                title: 'Publier une annonce',
-                html: `
-                    <div style="text-align:left;">
-                        <div class="mb-2">
-                            <label class="form-label fw-bold">Titre *</label>
-                            <input id="swalTitle" class="form-control" placeholder="Ex: iPhone 14 Pro Max" />
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label fw-bold">Description *</label>
-                            <textarea id="swalMessage" class="form-control" rows="2" placeholder="Décrivez votre article..."></textarea>
-                        </div>
-                        <div class="row g-2">
-                            <div class="col-6">
-                                <label class="form-label fw-bold">Prix (DH) *</label>
-                                <input id="swalPrice" class="form-control" type="number" placeholder="150" />
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label fw-bold">Téléphone *</label>
-                                <input id="swalPhone" class="form-control" type="tel" placeholder="0612345678" />
-                            </div>
-                        </div>
-                        <div class="row g-2 mt-1">
-                            <div class="col-6">
-                                <label class="form-label fw-bold">Catégorie</label>
-                                <select id="swalCategory" class="form-select">
-                                    <option value="Véhicules">🚗 Véhicules</option>
-                                    <option value="Électronique">📱 Électronique</option>
-                                    <option value="Immobilier">🏠 Immobilier</option>
-                                    <option value="Emploi">💼 Emploi</option>
-                                    <option value="Services">🛠 Services</option>
-                                    <option value="Mode">👗 Mode</option>
-                                    <option value="Maison & Jardin">🏡 Maison & Jardin</option>
-                                    <option value="Animaux">🐾 Animaux</option>
-                                    <option value="Loisirs">🎮 Loisirs</option>
-                                    <option value="Sport">⚽ Sport</option>
-                                    <option value="Meubles">🪑 Meubles</option>
-                                    <option value="Informatique">💻 Informatique</option>
-                                    <option value="Téléphonie">📞 Téléphonie</option>
-                                    <option value="Bricolage">🔧 Bricolage</option>
-                                    <option value="Jardinage">🌱 Jardinage</option>
-                                    <option value="Alimentation">🍎 Alimentation</option>
-                                    <option value="Livres">📚 Livres</option>
-                                    <option value="Musique">🎵 Musique</option>
-                                    <option value="Cinéma">🎬 Cinéma</option>
-                                    <option value="Jeux vidéo">🕹️ Jeux vidéo</option>
-                                    <option value="Autre">📦 Autre</option>
-                                </select>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label fw-bold">Ville</label>
-                                <select id="swalCity" class="form-select">
-                                    <option value="Casablanca">Casablanca</option>
-                                    <option value="Rabat">Rabat</option>
-                                    <option value="Marrakech">Marrakech</option>
-                                    <option value="Tanger">Tanger</option>
-                                    <option value="Fès">Fès</option>
-                                    <option value="Agadir">Agadir</option>
-                                    <option value="Meknès">Meknès</option>
-                                    <option value="Oujda">Oujda</option>
-                                    <option value="Tétouan">Tétouan</option>
-                                    <option value="Kénitra">Kénitra</option>
-                                    <option value="Salé">Salé</option>
-                                    <option value="Nador">Nador</option>
-                                    <option value="Safi">Safi</option>
-                                    <option value="Beni Mellal">Beni Mellal</option>
-                                    <option value="El Jadida">El Jadida</option>
-                                    <option value="Taza">Taza</option>
-                                    <option value="Settat">Settat</option>
-                                    <option value="Larache">Larache</option>
-                                    <option value="Khemisset">Khemisset</option>
-                                    <option value="Khouribga">Khouribga</option>
-                                    <option value="Ouarzazate">Ouarzazate</option>
-                                    <option value="Laâyoune">Laâyoune</option>
-                                    <option value="Dakhla">Dakhla</option>
-                                    <option value="Essaouira">Essaouira</option>
-                                    <option value="Chefchaouen">Chefchaouen</option>
-                                    <option value="Azrou">Azrou</option>
-                                    <option value="Ifrane">Ifrane</option>
-                                    <option value="Midelt">Midelt</option>
-                                    <option value="Errachidia">Errachidia</option>
-                                    <option value="Guercif">Guercif</option>
-                                    <option value="Sidi Kacem">Sidi Kacem</option>
-                                    <option value="Sidi Slimane">Sidi Slimane</option>
-                                    <option value="Berrechid">Berrechid</option>
-                                    <option value="Mohammédia">Mohammédia</option>
-                                    <option value="Témara">Témara</option>
-                                    <option value="Aït Melloul">Aït Melloul</option>
-                                    <option value="Inezgane">Inezgane</option>
-                                    <option value="Tiznit">Tiznit</option>
-                                    <option value="Zagora">Zagora</option>
-                                    <option value="Tan-Tan">Tan-Tan</option>
-                                    <option value="Boujdour">Boujdour</option>
-                                    <option value="Smara">Smara</option>
-                                    <option value="Autre">Autre</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="mt-2">
-                            <label class="form-label fw-bold">📸 Photos (max 5)</label>
-                            <input id="swalImages" class="form-control" type="file" accept="image/*" multiple />
-                            <small class="text-muted">Sélectionnez une ou plusieurs photos (format image)</small>
-                        </div>
-                    </div>
-                `,
-                showCancelButton: true,
-                confirmButtonText: '✅ Publier',
-                cancelButtonText: 'Annuler',
-                confirmButtonColor: '#1a2a6c',
-                cancelButtonColor: '#8a8fa8',
-                preConfirm: () => {
-                    const title = document.getElementById('swalTitle').value.trim();
-                    const message = document.getElementById('swalMessage').value.trim();
-                    const price = document.getElementById('swalPrice').value.trim();
-                    const phone = document.getElementById('swalPhone').value.trim();
-                    const category = document.getElementById('swalCategory').value;
-                    const city = document.getElementById('swalCity').value;
-                    const fileInput = document.getElementById('swalImages');
-                    const files = fileInput.files;
-
-                    if (!title || !message || !price || !phone) {
-                        Swal.showValidationMessage('Tous les champs avec * sont obligatoires');
-                        return false;
-                    }
-                    if (!/^\d{9,10}$/.test(phone.replace(/\s/g, ''))) {
-                        Swal.showValidationMessage('Numéro de téléphone invalide (ex: 0612345678)');
-                        return false;
-                    }
-                    if (files.length > 5) {
-                        Swal.showValidationMessage('Vous ne pouvez sélectionner que 5 photos maximum');
-                        return false;
-                    }
-                    return new Promise((resolve, reject) => {
-                        if (files.length === 0) {
-                            resolve({ title, message, price, phone, category, city, images: [] });
-                            return;
-                        }
-                        const imageData = [];
-                        let completed = 0;
-                        for (let i = 0; i < files.length; i++) {
-                            const reader = new FileReader();
-                            reader.onload = (e) => {
-                                imageData.push(e.target.result);
-                                completed++;
-                                if (completed === files.length) {
-                                    resolve({ title, message, price, phone, category, city, images: imageData });
-                                }
-                            };
-                            reader.onerror = () => {
-                                reject('Erreur lors de la lecture des images');
-                            };
-                            reader.readAsDataURL(files[i]);
-                        }
-                    });
-                }
-            }).then(result => {
-                if (result.isConfirmed && result.value) {
-                    const { title, message, price, phone, category, city, images } = result.value;
-                    const newAd = {
-                        id: generateId(),
-                        title,
-                        message,
-                        price,
-                        category,
-                        city,
-                        phone,
-                        images: images || [],
-                        createdAt: Date.now()
-                    };
-                    ads.unshift(newAd);
-                    saveAds();
-                    renderAds();
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Annonce publiée !',
-                        text: 'Votre annonce est maintenant visible par tous.',
-                        timer: 2000,
-                        showConfirmButton: false
-                    });
-                }
-            }).catch(err => {
-                Swal.fire('Erreur', err || 'Une erreur est survenue', 'error');
-            });
-        }
-
-        // ============================================================
-        // ADMIN
-        // ============================================================
-        function openAdminAuth() {
-            Swal.fire({
-                title: '🔐 Accès Admin',
-                input: 'password',
-                inputLabel: 'Mot de passe',
-                inputPlaceholder: 'Entrez le mot de passe admin',
-                showCancelButton: true,
-                confirmButtonText: 'Entrer',
-                cancelButtonText: 'Annuler',
-                confirmButtonColor: '#1a2a6c',
-                cancelButtonColor: '#8a8fa8',
-                preConfirm: (value) => {
-                    if (value !== ADMIN_PASSWORD) {
-                        Swal.showValidationMessage('Mot de passe incorrect');
-                        return false;
-                    }
-                    return true;
-                }
-            }).then(result => {
-                if (result.isConfirmed) {
-                    showAdminPanel();
-                }
-            });
-        }
-
-        function showAdminPanel() {
-            const panel = document.getElementById('adminPanel');
-            panel.classList.add('show');
+            carsData = shuffleCars((updatedCars || []).map(c => ({
+              ...c,
+              images: normalizeCarImages(c),
+              negotiable: normalizeNegotiable(c.negotiable),
+              status: normalizeSaleStatus(c.status)
+            })));
+            filterCars();
             renderAdminList();
-            document.body.style.overflow = 'hidden';
+            Swal.fire("Supprimé !", "Le véhicule a été retiré du catalogue.", "success");
+          } catch (err) {
+            Swal.fire("Erreur", err.message, "error");
+          } finally {
+            hideLoader();
+          }
         }
+      });
+    }
 
-        function closeAdminPanel() {
-            const panel = document.getElementById('adminPanel');
-            panel.classList.remove('show');
-            document.body.style.overflow = '';
-        }
+    function renderAdminList() {
+      const container = document.getElementById("adminCarsList");
+      document.getElementById("adminStockCount").textContent = carsData.length;
 
-        function renderAdminList() {
-            const container = document.getElementById('adminAdsList');
-            if (!ads.length) {
-                container.innerHTML = `<p class="text-muted text-center py-3">Aucune annonce à gérer.</p>`;
-                return;
-            }
-            container.innerHTML = ads.map(ad => `
-                <div class="admin-ad-item" data-id="${ad.id}">
-                    <div class="admin-ad-info">
-                        <div class="a-title">${escapeHtml(ad.title)}</div>
-                        <div class="a-sub">
-                            <span>${formatPrice(ad.price)} DH</span>
-                            <span>${escapeHtml(ad.category || 'N/A')}</span>
-                            <span><i class="fas fa-map-pin"></i> ${escapeHtml(ad.city || 'N/A')}</span>
-                            <span><i class="fas fa-image"></i> ${(ad.images && ad.images.length) || 0}</span>
-                        </div>
-                    </div>
-                    <div class="admin-ad-actions">
-                        <button class="btn-sm-icon btn-edit-ad" data-id="${ad.id}" title="Modifier"><i class="fas fa-pen"></i></button>
-                        <button class="btn-sm-icon btn-del-ad" data-id="${ad.id}" title="Supprimer"><i class="fas fa-trash"></i></button>
-                    </div>
-                </div>
-            `).join('');
+      if (carsData.length === 0) {
+        container.innerHTML = `<div class="text-center text-muted py-4">Aucun véhicule enregistré dans le catalogue.</div>`;
+        return;
+      }
 
-            container.querySelectorAll('.btn-edit-ad').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = parseInt(btn.dataset.id);
-                    editAd(id);
-                });
-            });
-            container.querySelectorAll('.btn-del-ad').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = parseInt(btn.dataset.id);
-                    deleteAd(id);
-                });
-            });
-        }
+      container.innerHTML = carsData.map(car => `
+        <div class="admin-car-item">
+          <div class="d-flex align-items-center gap-2 overflow-hidden">
+            <img src="${car.images[0]}" class="admin-car-thumb" alt="${car.model}" onerror="handleImgFallback(this)">
+            <div class="text-truncate">
+              <div class="fw-bold text-truncate" style="font-size: 0.9rem;">${car.model}</div>
+              <div class="text-success fw-bold" style="font-size: 0.78rem;">
+                ${formatPrice(car.price)} (${normalizeNegotiable(car.negotiable)}) • <span class="text-dark">${normalizeSaleStatus(car.status)}
 
-        function editAd(id) {
-            const ad = ads.find(a => a.id === id);
-            if (!ad) return;
+</span> • <span class="text-muted">${car.images.length} photo(s)</span>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex gap-1 flex-shrink-0">
+            <button class="btn btn-sm btn-warning" onclick="editCarAdmin('${car.id}')" title="Modifier">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button class="btn btn-sm btn-danger" onclick="deleteCarAdmin('${car.id}', '${car.model.replace(/'/g, "\\'")}')" title="Supprimer">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
 
-            const currentCount = (ad.images && ad.images.length) || 0;
-
-            Swal.fire({
-                title: '✏️ Modifier l\'annonce',
-                html: `
-                    <div style="text-align:left;">
-                        <div class="mb-2">
-                            <label class="form-label fw-bold">Titre</label>
-                            <input id="editTitle" class="form-control" value="${escapeHtml(ad.title)}" />
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label fw-bold">Description</label>
-                            <textarea id="editMessage" class="form-control" rows="2">${escapeHtml(ad.message)}</textarea>
-                        </div>
-                        <div class="row g-2">
-                            <div class="col-6">
-                                <label class="form-label fw-bold">Prix (DH)</label>
-                                <input id="editPrice" class="form-control" type="number" value="${ad.price}" />
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label fw-bold">Téléphone</label>
-                                <input id="editPhone" class="form-control" type="tel" value="${ad.phone}" />
-                            </div>
-                        </div>
-                        <div class="row g-2 mt-1">
-                            <div class="col-6">
-                                <label class="form-label fw-bold">Catégorie</label>
-                                <select id="editCategory" class="form-select">
-                                    ${['Véhicules','Électronique','Immobilier','Emploi','Services','Mode','Maison & Jardin','Animaux','Loisirs','Sport','Meubles','Informatique','Téléphonie','Bricolage','Jardinage','Alimentation','Livres','Musique','Cinéma','Jeux vidéo','Autre'].map(c =>
-                                        `<option value="${c}" ${c===ad.category?'selected':''}>${c}</option>`
-                                    ).join('')}
-                                </select>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label fw-bold">Ville</label>
-                                <select id="editCity" class="form-select">
-                                    ${['Casablanca','Rabat','Marrakech','Tanger','Fès','Agadir','Meknès','Oujda','Tétouan','Kénitra','Salé','Nador','Safi','Beni Mellal','El Jadida','Taza','Settat','Larache','Khemisset','Khouribga','Ouarzazate','Laâyoune','Dakhla','Essaouira','Chefchaouen','Azrou','Ifrane','Midelt','Errachidia','Guercif','Sidi Kacem','Sidi Slimane','Berrechid','Mohammédia','Témara','Aït Melloul','Inezgane','Tiznit','Zagora','Tan-Tan','Boujdour','Smara','Autre'].map(c =>
-                                        `<option value="${c}" ${c===ad.city?'selected':''}>${c}</option>`
-                                    ).join('')}
-                                </select>
-                            </div>
-                        </div>
-                        <div class="mt-2">
-                            <label class="form-label fw-bold">📸 Photos (max 5)</label>
-                            <input id="editImages" class="form-control" type="file" accept="image/*" multiple />
-                            <small class="text-muted">Actuellement ${currentCount} photo(s). Sélectionnez de nouvelles photos pour les remplacer (ou laissez vide pour garder les existantes).</small>
-                        </div>
-                    </div>
-                `,
-                showCancelButton: true,
-                confirmButtonText: '💾 Enregistrer',
-                cancelButtonText: 'Annuler',
-                confirmButtonColor: '#1a2a6c',
-                cancelButtonColor: '#8a8fa8',
-                preConfirm: () => {
-                    const title = document.getElementById('editTitle').value.trim();
-                    const message = document.getElementById('editMessage').value.trim();
-                    const price = document.getElementById('editPrice').value.trim();
-                    const phone = document.getElementById('editPhone').value.trim();
-                    const category = document.getElementById('editCategory').value;
-                    const city = document.getElementById('editCity').value;
-                    const fileInput = document.getElementById('editImages');
-                    const files = fileInput.files;
-
-                    if (!title || !message || !price || !phone) {
-                        Swal.showValidationMessage('Tous les champs sont obligatoires');
-                        return false;
-                    }
-                    if (files.length > 5) {
-                        Swal.showValidationMessage('Vous ne pouvez sélectionner que 5 photos maximum');
-                        return false;
-                    }
-
-                    return new Promise((resolve, reject) => {
-                        if (files.length === 0) {
-                            resolve({ title, message, price, phone, category, city, images: ad.images || [] });
-                            return;
-                        }
-                        const imageData = [];
-                        let completed = 0;
-                        for (let i = 0; i < files.length; i++) {
-                            const reader = new FileReader();
-                            reader.onload = (e) => {
-                                imageData.push(e.target.result);
-                                completed++;
-                                if (completed === files.length) {
-                                    resolve({ title, message, price, phone, category, city, images: imageData });
-                                }
-                            };
-                            reader.onerror = () => {
-                                reject('Erreur lors de la lecture des images');
-                            };
-                            reader.readAsDataURL(files[i]);
-                        }
-                    });
-                }
-            }).then(result => {
-                if (result.isConfirmed && result.value) {
-                    const { title, message, price, phone, category, city, images } = result.value;
-                    const idx = ads.findIndex(a => a.id === id);
-                    if (idx !== -1) {
-                        ads[idx] = { ...ads[idx], title, message, price, phone, category, city, images: images };
-                        saveAds();
-                        renderAds();
-                        renderAdminList();
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Modifié !',
-                            timer: 1500,
-                            showConfirmButton: false
-                        });
-                    }
-                }
-            }).catch(err => {
-                Swal.fire('Erreur', err || 'Une erreur est survenue', 'error');
-            });
-        }
-
-        function deleteAd(id) {
-            Swal.fire({
-                title: '⚠️ Supprimer ?',
-                text: 'Cette action est irréversible.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: '🗑 Supprimer',
-                cancelButtonText: 'Annuler',
-                confirmButtonColor: '#b21f1f',
-                cancelButtonColor: '#8a8fa8'
-            }).then(result => {
-                if (result.isConfirmed) {
-                    ads = ads.filter(a => a.id !== id);
-                    saveAds();
-                    renderAds();
-                    renderAdminList();
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Supprimée !',
-                        timer: 1500,
-                        showConfirmButton: false
-                    });
-                }
-            });
-        }
-
-        // ============================================================
-        // UTILITIES
-        // ============================================================
-        function escapeHtml(text) {
-            if (!text) return '';
-            const map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return String(text).replace(/[&<>"']/g, m => map[m]);
-        }
-
-        function formatPrice(price) {
-            const num = parseFloat(price);
-            if (isNaN(num)) return price;
-            return num.toLocaleString('fr-FR');
-        }
-
-        document.getElementById('adminPanel').addEventListener('click', function(e) {
-            if (e.target === this) closeAdminPanel();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                const panel = document.getElementById('adminPanel');
-                if (panel.classList.contains('show')) closeAdminPanel();
-            }
-        });
-
-        window.addEventListener('storage', (e) => {
-            if (e.key === STORAGE_KEY) {
-                loadAds();
-                renderAds();
-                if (document.getElementById('adminPanel').classList.contains('show')) {
-                    renderAdminList();
-                }
-            }
-        });
-
-        console.log('🔐 Admin password: Seddik');
-        console.log('📦 MarketPlace avec contact WhatsApp');
-    </script>
-
+    document.addEventListener("DOMContentLoaded", () => {
+      loadCarsFromBackend();
+    });
+  </script>
 </body>
 </html>
